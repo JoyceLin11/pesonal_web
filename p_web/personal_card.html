@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FCF7F1">
+  <title>Personal_card</title>
+  <link rel="icon" href="assets/clef.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --desk: #F2ECE3;           /* 柔和暖紙桌面背景 */
+      --paper: #FCF7F1;          /* 指定名片底色 */
+      --primary-orange: #D98C30; /* 指定主色 1 */
+      --primary-green: #2F3920;  /* 指定主色 2 */
+      --accent-purple: #6D657E;  /* 指定輔助色 */
+      --serif-en: 'Cormorant Garamond', Georgia, serif;
+      --serif-zh: 'Noto Serif TC', serif;
+      --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.78), transparent 48%),
+        radial-gradient(circle at 85% 85%, rgba(109, 101, 126, 0.06), transparent 50%),
+        var(--desk);
+      color: var(--primary-green);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      display: grid;
+      place-items: center;
+      padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+               max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+
+    /* ── 名片主體：微抬升紙張質感 ── */
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      box-shadow:
+        0 24px 50px -20px rgba(47, 57, 32, 0.22),
+        0 4px 12px -4px rgba(47, 57, 32, 0.06);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow:
+          0 30px 60px -22px rgba(47, 57, 32, 0.28),
+          0 8px 18px -6px rgba(47, 57, 32, 0.08);
+      }
+    }
+
+    @media (min-width: 780px) {
+      .card {
+        max-width: 870px;
+        display: grid;
+        grid-template-columns: 215px 1fr;
+      }
+    }
+
+    /* ── 左側（手機上方）譜號花邊帶 ── */
+    .strip {
+      position: relative;
+      height: 104px;
+      background-color: transparent;
+      background-image: url("assets/pattern.png");
+      background-position: center top;
+      background-size: 245px auto;
+      background-repeat: repeat;
+      -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+    }
+
+    @media (min-width: 780px) {
+      .strip {
+        height: auto;
+        background-size: 215px auto;
+        background-position: center 10px;
+        -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+      }
+    }
+
+    /* ── 內容區 ── */
+    .content {
+      padding: 26px 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+    @media (min-width: 780px) {
+      .content {
+        padding: 46px 52px 44px 32px;
+        gap: 30px;
+      }
+    }
+
+    /* ── 抬頭區：貓咪低音譜號 Logo + 姓名 ── */
+    .head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .logo {
+      width: 185px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .name {
+      font-family: var(--serif-zh);
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-indent: 0.3em;
+      color: var(--primary-green);
+      line-height: 1.3;
+    }
+    .role {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.18rem;
+      letter-spacing: 0.04em;
+      color: var(--primary-orange);
+      margin-top: 3px;
+    }
+
+    @media (min-width: 780px) {
+      .head {
+        flex-direction: row-reverse;
+        justify-content: space-between;
+        align-items: center;
+        text-align: left;
+      }
+      .logo { width: 185px; }
+      .name {
+        font-size: 2rem;
+        text-indent: 0;
+      }
+    }
+
+    /* ── 音樂波浪分隔線 ── */
+    .wave-divider {
+      width: 100%;
+      height: 18px;
+      background: url("assets/divider.png") left center / auto 16px repeat-x;
+      opacity: 0.88;
+    }
+
+    /* ── 聯絡資訊雙欄排版 ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 780px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 36px;
+      }
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .info-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+      flex: 1;
+    }
+
+    .icon-wrap {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .info-link:hover .icon-wrap {
+      transform: translateX(2px);
+    }
+    .icon-wrap img, .icon-wrap svg {
+      width: 16px;
+      height: 16px;
+      object-fit: contain;
+    }
+
+    .info-meta {
+      min-width: 0;
+    }
+    .kicker {
+      display: block;
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-purple);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .val {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--primary-green);
+      overflow-wrap: anywhere;
+      transition: color 0.2s ease;
+    }
+    .info-link:hover .val {
+      color: var(--primary-orange);
+    }
+
+    .subtle-btn {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      background: transparent;
+      border: none;
+      font: inherit;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-purple);
+      cursor: pointer;
+      text-decoration: none;
+      opacity: 0.78;
+      transition: opacity 0.2s, color 0.2s, transform 0.2s;
+    }
+    .info-item:hover .subtle-btn,
+    .subtle-btn:focus-visible {
+      opacity: 1;
+      color: var(--primary-orange);
+    }
+    .subtle-btn.copied {
+      opacity: 1;
+      color: var(--primary-orange);
+      font-weight: 500;
+    }
+
+    /* ── 底部重新設計：品牌低音譜號落款 + 行動按鈕 ── */
+    .bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 8px;
+    }
+
+    @media (min-width: 780px) {
+      .bottom {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .colophon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent-purple);
+    }
+    .colophon-clef {
+      width: 15px;
+      height: auto;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+    .colophon-text {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.96rem;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    @media (min-width: 780px) {
+      .actions {
+        width: auto;
+      }
+    }
+
+    .btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      font: inherit;
+      font-size: 0.84rem;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: none;
+      white-space: nowrap;
+      transition: background-color 0.22s, color 0.22s, transform 0.15s;
+    }
+    @media (min-width: 780px) {
+      .btn { flex: initial; }
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary-green);
+      color: var(--paper);
+    }
+    .btn-primary:hover {
+      background: var(--primary-orange);
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: rgba(109, 101, 126, 0.12);
+      color: var(--primary-green);
+    }
+    .btn-soft:hover {
+      background: rgba(217, 140, 48, 0.18);
+      color: var(--primary-green);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary-orange);
+      outline-offset: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      background: var(--primary-green);
+      color: var(--paper);
+      padding: 10px 22px;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="strip" aria-hidden="true"></div>
+
+    <div class="content">
+      <header class="head">
+        <img class="logo" src="assets/logo.png" alt="CADENCE" width="840" height="579">
+        <div>
+          <h1 class="name">林佳誼</h1>
+          <p class="role">Digital Designer &amp; Developer</p>
+        </div>
+      </header>
+
+      <!-- 音樂譜號波浪分隔線 -->
+      <div class="wave-divider" aria-hidden="true"></div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <a class="info-link" href="tel:+886912345678">
+            <span class="icon-wrap">
+              <img src="assets/icon-phone.png" alt="">
+            </span>
+            <span class="info-meta">
+              <span class="kicker">Phone</span>
+              <span class="val">0912-345-678</span>
+            </span>
+          </a>
+          <button class="subtle-btn" type="button" data-copy="0912345678" aria-label="複製電話號碼">複製</button>
+        </div>
+
+        <div class="info-item">
+          <a class="info-link" href="mailto:1129.joyce.lin@gmail.com">
+            <span class="icon-wrap">
+              <img src="assets/icon-mail.png" alt="">
+            </span>
+            <span class="info-meta">
+              <span class="kicker">Email</span>
+              <span class="val">1129.joyce.lin@gmail.com</span>
+            </span>
+          </a>
+          <button class="subtle-btn" type="button" data-copy="1129.joyce.lin@gmail.com" aria-label="複製電子郵件">複製</button>
+        </div>
+
+        <div class="info-item">
+          <a class="info-link" id="website-link" href="#" target="_blank" rel="noopener">
+            <span class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#D98C30" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.8 6 3.8 9.5s-1.2 6.7-3.8 9.5c-2.6-2.8-3.8-6-3.8-9.5S9.4 5.3 12 2.5z"/></svg>
+            </span>
+            <span class="info-meta">
+              <span class="kicker">Website</span>
+              <span class="val" id="website-text"></span>
+            </span>
+          </a>
+          <a class="subtle-btn" id="website-go" href="#" target="_blank" rel="noopener" aria-label="開啟個人網站">↗</a>
+        </div>
+
+        <div class="info-item">
+          <a class="info-link" href="https://instagram.com/joycelin1129" target="_blank" rel="noopener">
+            <span class="icon-wrap">
+              <img src="assets/icon-at.png" alt="">
+            </span>
+            <span class="info-meta">
+              <span class="kicker">Instagram</span>
+              <span class="val">@joycelin1129</span>
+            </span>
+          </a>
+          <a class="subtle-btn" href="https://instagram.com/joycelin1129" target="_blank" rel="noopener" aria-label="開啟 Instagram">↗</a>
+        </div>
+      </div>
+
+      <!-- 重新設計的底部：低音譜號落款 + 行動按鈕 -->
+      <div class="bottom">
+        <div class="colophon">
+          <img class="colophon-clef" src="assets/clef.png" alt="" aria-hidden="true">
+          <span class="colophon-text">Where Design Finds Its Rhythm</span>
+        </div>
+
+        <div class="actions">
+          <button id="save-contact" class="btn btn-primary" type="button">
+            <img src="assets/icon-user.png" alt="" width="14" height="14" style="filter:brightness(0) invert(1)">儲存聯絡人
+          </button>
+          <button id="share" class="btn btn-soft" type="button">分享</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ===== 請修改這裡的個人網站網址 ===== */
+    const WEBSITE_URL = 'https://your-domain.com/';
+    /* ==================================== */
+
+    const CONTACT = {
+      last: '林', first: '佳誼', org: 'CADENCE', title: 'Digital Designer & Developer',
+      tel: '+886912345678', email: '1129.joyce.lin@gmail.com',
+      urls: [WEBSITE_URL, 'https://instagram.com/joycelin1129']
+    };
+    const pageUrl = location.protocol.startsWith('http') ? location.origin + location.pathname : WEBSITE_URL;
+
+    const $ = id => document.getElementById(id);
+    const toast = $('toast'); let timer;
+    const showToast = msg => {
+      toast.textContent = msg; toast.classList.add('show');
+      clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      const ta = Object.assign(document.createElement('textarea'), { value: text });
+      ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove();
+      if (!ok) throw new Error('copy failed');
+    }
+    document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+      try {
+        await copyText(btn.dataset.copy);
+        const orig = btn.textContent;
+        btn.textContent = '已複製 ✓';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1600);
+        showToast(`已複製：${btn.dataset.copy}`);
+      }
+      catch { showToast('無法複製，請長按文字手動選取'); }
+    }));
+
+    // 個人網站連結顯示
+    const cleanDomain = WEBSITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    $('website-link').href = WEBSITE_URL;
+    $('website-go').href = WEBSITE_URL;
+    $('website-text').textContent = cleanDomain;
+
+    // 分享
+    $('share').addEventListener('click', async () => {
+      const data = { title: '林佳誼｜CADENCE', text: '這是我的數位名片', url: pageUrl };
+      if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+      try { await copyText(pageUrl); showToast('已複製名片連結'); } catch { showToast('無法複製連結'); }
+    });
+
+    // 儲存聯絡人 (vCard)
+    $('save-contact').addEventListener('click', () => {
+      const esc = s => s.replace(/([,;\\])/g, '\\$1'), c = CONTACT;
+      const vcard = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        `N;CHARSET=UTF-8:${esc(c.last)};${esc(c.first)};;;`,
+        `FN;CHARSET=UTF-8:${esc(c.last + c.first)}`,
+        `ORG:${esc(c.org)}`, `TITLE:${esc(c.title)}`,
+        `TEL;TYPE=CELL:${c.tel}`, `EMAIL;TYPE=INTERNET:${c.email}`,
+        ...c.urls.map(u => `URL:${u}`), 'END:VCARD'
+      ].join('\r\n');
+      const url = URL.createObjectURL(new Blob([vcard], { type: 'text/vcard;charset=utf-8' }));
+      const a = Object.assign(document.createElement('a'), { href: url, download: `${c.last}${c.first}_${c.org}.vcf` });
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('已下載聯絡人檔案，開啟即可加入通訊錄');
+    });
+  </script>
+</body>
+</html>
