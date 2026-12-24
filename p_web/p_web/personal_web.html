@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FCF7F1">
+  <title>Pesonal_Website</title>
+  <link rel="icon" href="assets/clef.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FCF7F1;          /* 主底色 */
+      --paper-warm: #F5EDE2;     /* 區塊微層次底色 */
+      --primary-orange: #D98C30; /* 主色 1 */
+      --primary-green: #2F3920;  /* 主色 2 */
+      --accent-purple: #6D657E;  /* 輔助色 */
+      --serif-en: 'Cormorant Garamond', Georgia, serif;
+      --serif-zh: 'Noto Serif TC', serif;
+      --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--primary-green);
+      font-family: var(--sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100dvh;
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── 頂部極簡導覽列 ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(252, 247, 241, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary-green);
+    }
+    .brand-mark img {
+      width: 16px;
+      height: auto;
+    }
+    .brand-mark span {
+      font-family: var(--serif-en);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      letter-spacing: 0.08em;
+      color: var(--primary-green);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--primary-orange);
+    }
+    .nav-card-btn {
+      padding: 7px 16px;
+      background: rgba(109, 101, 126, 0.12);
+      color: var(--primary-green) !important;
+      font-size: 0.82rem !important;
+      transition: background-color 0.2s, color 0.2s !important;
+    }
+    .nav-card-btn:hover {
+      background: var(--primary-orange) !important;
+      color: #fff !important;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 14px; }
+      .nav-links .hide-sm { display: none; }
+    }
+
+    /* ── Hero 主視覺區 ── */
+    .hero {
+      position: relative;
+      padding: 64px 0 72px;
+    }
+    /* 改至左側邊緣，完全避開右側 Logo，向右自然融入紙面 */
+    .hero-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: min(26%, 240px);
+      height: 100%;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 45%, transparent 100%);
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 44px 0 56px; }
+      .hero-pattern {
+        width: 100%;
+        height: 96px;
+        background-position: center top;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%);
+        mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%);
+      }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 40px;
+    }
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
+      }
+    }
+
+    .eyebrow {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: var(--accent-purple);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: var(--serif-zh);
+      font-size: clamp(2.2rem, 5vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--primary-green);
+      line-height: 1.25;
+    }
+    .hero-role {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.3rem, 2.6vw, 1.65rem);
+      color: var(--primary-orange);
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+    }
+    .hero-desc {
+      margin-top: 22px;
+      max-width: 480px;
+      font-size: 0.98rem;
+      color: var(--primary-green);
+      opacity: 0.88;
+    }
+    @media (max-width: 768px) {
+      .hero-title { text-indent: 0.24em; }
+      .hero-desc { margin: 18px auto 0; }
+    }
+
+    .hero-actions {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 768px) {
+      .hero-actions { justify-content: center; }
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-logo {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+    @media (max-width: 768px) {
+      .hero-logo-wrap { order: -1; }
+      .hero-logo { max-width: 210px; }
+    }
+
+    /* ── 按鈕系統 ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      font: inherit;
+      font-size: 0.86rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.22s, color 0.22s, transform 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--primary-green);
+      color: var(--paper);
+    }
+    .btn-primary:hover {
+      background: var(--primary-orange);
+      color: #fff;
+    }
+    .btn-soft {
+      background: rgba(109, 101, 126, 0.12);
+      color: var(--primary-green);
+    }
+    .btn-soft:hover {
+      background: rgba(217, 140, 48, 0.18);
+    }
+
+    /* ── 滿版波浪分隔線（橫跨整個視窗，不會中途斷掉） ── */
+    .wave-divider {
+      width: 100%;
+      height: 18px;
+      background: url("assets/divider.png") center center / auto 17px repeat-x;
+      opacity: 0.9;
+    }
+
+    /* ── 通用區塊標題 ── */
+    section {
+      padding: 64px 0;
+    }
+    .sec-head {
+      margin-bottom: 36px;
+    }
+    .sec-kicker {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      color: var(--primary-orange);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-family: var(--serif-zh);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--primary-green);
+    }
+
+    /* ── 關於我與核心專長（無硬框，採暖底微襯） ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .about-text p + p {
+      margin-top: 16px;
+    }
+    .about-text {
+      font-size: 0.96rem;
+      color: var(--primary-green);
+    }
+
+    .discipline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .discipline-item {
+      padding: 20px 24px;
+      background: var(--paper-warm);
+    }
+    .discipline-item h3 {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--primary-green);
+      margin-bottom: 4px;
+    }
+    .discipline-item p {
+      font-size: 0.88rem;
+      color: var(--accent-purple);
+      line-height: 1.6;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-size: 0.74rem;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      background: rgba(47, 57, 32, 0.07);
+      color: var(--primary-green);
+    }
+
+    /* ── 精選作品集 ── */
+    .works-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .works-header .sec-head { margin-bottom: 0; }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 6px 14px;
+      background: transparent;
+      border: none;
+      font: inherit;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      color: var(--accent-purple);
+      cursor: pointer;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .filter-btn:hover {
+      color: var(--primary-orange);
+    }
+    .filter-btn.active {
+      background: var(--primary-green);
+      color: var(--paper);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    @media (max-width: 860px) {
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .works-grid { grid-template-columns: 1fr; }
+    }
+
+    .work-card {
+      background: var(--paper-warm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+    }
+    .work-card.is-hidden {
+      display: none;
+    }
+    @media (hover: hover) {
+      .work-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 36px -18px rgba(47, 57, 32, 0.22);
+      }
+    }
+
+    .work-thumb {
+      aspect-ratio: 4 / 3;
+      background: rgba(109, 101, 126, 0.1);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-placeholder {
+      text-align: center;
+      padding: 20px;
+    }
+    .thumb-placeholder img {
+      width: 28px;
+      height: auto;
+      opacity: 0.35;
+      margin: 0 auto 8px;
+    }
+    .thumb-placeholder span {
+      display: block;
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--accent-purple);
+    }
+
+    .work-body {
+      padding: 22px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .work-cat {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.86rem;
+      color: var(--primary-orange);
+      letter-spacing: 0.06em;
+    }
+    .work-title {
+      font-family: var(--serif-zh);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary-green);
+      margin: 4px 0 8px;
+      letter-spacing: 0.06em;
+    }
+    .work-desc {
+      font-size: 0.86rem;
+      color: var(--primary-green);
+      opacity: 0.85;
+      line-height: 1.65;
+    }
+    .work-foot {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .work-link {
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--primary-green);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .work-link:hover {
+      color: var(--primary-orange);
+    }
+
+    /* ── 聯絡與頁尾 ── */
+    .contact-section {
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .contact-lead h2 {
+      font-family: var(--serif-zh);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      margin-top: 4px;
+    }
+    .contact-lead p {
+      font-size: 0.92rem;
+      color: var(--accent-purple);
+      margin-top: 8px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-note {
+      margin-top: 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--accent-purple);
+      letter-spacing: 0.06em;
+    }
+    .footer-note span {
+      font-family: var(--serif-en);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary-orange);
+      outline-offset: 3px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 20px);
+      background: var(--primary-green);
+      color: var(--paper);
+      padding: 10px 22px;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand-mark" href="#">
+      </a>
+      <nav class="nav-links" aria-label="主選單">
+        <a class="hide-sm" href="#about">關於我</a>
+        <a href="#works">精選作品</a>
+        <a href="#contact">聯絡方式</a>
+        <a class="nav-card-btn" href="personal_card.html">數位名片</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 主視覺 -->
+    <div class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Where Design Finds Its Rhythm</p>
+          <h1 class="hero-title">林佳誼</h1>
+          <p class="hero-role">Digital Designer &amp; Developer</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#works">瀏覽作品集</a>
+            <a class="btn btn-soft" href="personal_card.html">開啟數位名片 ↗</a>
+          </div>
+        </div>
+
+        <div class="hero-logo-wrap">
+          <img class="hero-logo" src="assets/logo.png" alt="CADENCE 品牌標誌" width="840" height="579">
+        </div>
+      </div>
+    </div>
+
+    <!-- 滿版波浪分隔線 -->
+    <div class="wave-divider" aria-hidden="true"></div>
+
+    <!-- 關於我與專長 -->
+    <section id="about">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-kicker">About &amp; Focus</span>
+          <h2 class="sec-title">關於我</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理所
+            </p>
+          </div>
+
+          <div class="discipline-list">
+            <div class="discipline-item">
+              <h3>Visual &amp; Brand Design</h3>
+              <p>數位插畫、UI 介面視覺與版面設計。</p>
+              <div class="tags">
+                <span class="tag">Procreate</span>
+                <span class="tag">UI / UX</span>
+              </div>
+            </div>
+
+            <div class="discipline-item">
+              <h3>Interactive &amp; Web Development</h3>
+              <p>資訊系統開發與網頁設計</p>
+              <div class="tags">
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">C# / .NET</span>
+                <span class="tag">Unity</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 精選作品集 -->
+    <section id="works">
+      <div class="container">
+        <div class="works-header">
+          <div class="sec-head">
+            <span class="sec-kicker">Selected Works</span>
+            <h2 class="sec-title">精選作品</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="作品分類篩選">
+            <button class="filter-btn active" type="button" data-filter="all">全部</button>
+            <button class="filter-btn" type="button" data-filter="design">視覺設計</button>
+            <button class="filter-btn" type="button" data-filter="dev">互動與開發</button>
+          </div>
+        </div>
+
+        <div class="works-grid">
+          <!-- 作品卡片 1（可直接替換為你的實際專案） -->
+          <article class="work-card" data-category="design">
+            <div class="work-thumb">
+              <!-- 若有作品圖片可改用：<img src="assets/work-1.png" alt="CADENCE 個人品牌識別"> -->
+              <div class="thumb-placeholder">
+                <img src="assets/clef.png" alt="">
+                <span>Brand Identity Suite</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Brand &amp; Visual Design</span>
+              </div>
+              <div class="work-foot">
+                <span class="tag">CIS 識別</span>
+                <a class="work-link" href="personal_card.html">查看數位名片 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品卡片 2 -->
+          <article class="work-card" data-category="dev">
+            <div class="work-thumb">
+              <div class="thumb-placeholder">
+                <img src="assets/clef.png" alt="">
+                <span>Focus &amp; Habit App</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">UI / UX &amp; System Design</span>
+              </div>
+              <div class="work-foot">
+                <span class="tag">UX 研究 / 系統架構</span>
+                <a class="work-link" href="#contact">洽詢細節 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品卡片 3 -->
+          <article class="work-card" data-category="dev">
+            <div class="work-thumb">
+              <div class="thumb-placeholder">
+                <img src="assets/clef.png" alt="">
+                <span>Interactive Experience</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <div>
+                <span class="work-cat">Interactive Development</span>
+              </div>
+              <div class="work-foot">
+                <span class="tag">Unity / Web</span>
+                <a class="work-link" href="#contact">洽詢細節 →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 滿版波浪分隔線 -->
+    <div class="wave-divider" aria-hidden="true"></div>
+
+    <!-- 聯絡方式與頁尾 -->
+    <footer id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-box">
+          <div class="contact-lead">
+            <span class="sec-kicker">Get in Touch</span>
+            <h2>歡迎交流與合作洽談</h2>
+          </div>
+
+          <div class="contact-links">
+            <button id="copy-email" class="btn btn-primary" type="button" data-copy="1129.joyce.lin@gmail.com">
+              複製 Email
+            </button>
+            <a class="btn btn-soft" href="https://instagram.com/joycelin1129" target="_blank" rel="noopener">
+              Instagram ↗
+            </a>
+            <a class="btn btn-soft" href="personal_card.html">
+              儲存名片聯絡人
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          <span>CADENCE · Where Design Finds Its Rhythm</span>
+          <p>© 2026 林佳誼 Joyce Lin. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 作品分類篩選
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        workCards.forEach(card => {
+          const match = target === 'all' || card.dataset.category === target;
+          card.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    // 複製 Email 提示
+    const toast = document.getElementById('toast');
+    let timer;
+    const showToast = msg => {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+
+    document.getElementById('copy-email').addEventListener('click', async function () {
+      const email = this.dataset.copy;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const ta = Object.assign(document.createElement('textarea'), { value: email });
+          ta.style.cssText = 'position:fixed;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        showToast(`已複製電子郵件：${email}`);
+      } catch {
+        showToast('無法複製，請手動選取 1129.joyce.lin@gmail.com');
+      }
+    });
+  </script>
+</body>
+</html>
