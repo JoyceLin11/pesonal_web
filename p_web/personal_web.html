@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FCF7F1">
-  <title>Pesonal_Website</title>
+  <title>林佳誼｜CADENCE 個人作品集</title>
   <link rel="icon" href="assets/clef.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #FCF7F1;          /* 主底色 */
-      --paper-warm: #F5EDE2;     /* 區塊微層次底色 */
-      --primary-orange: #D98C30; /* 主色 1 */
-      --primary-green: #2F3920;  /* 主色 2 */
-      --accent-purple: #6D657E;  /* 輔助色 */
+      --paper: #FCF7F1;
+      --paper-warm: #F5EDE2;
+      --primary-orange: #D98C30;
+      --primary-green: #2F3920;
+      --accent-purple: #6D657E;
       --serif-en: 'Cormorant Garamond', Georgia, serif;
       --serif-zh: 'Noto Serif TC', serif;
       --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
@@ -35,7 +35,10 @@
     body {
       min-height: 100dvh;
       background-color: var(--paper);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+      background-image:
+        radial-gradient(circle at 88% 12%, rgba(217, 140, 48, 0.08), transparent 36%),
+        radial-gradient(circle at 14% 78%, rgba(109, 101, 126, 0.07), transparent 40%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
       overflow-x: hidden;
     }
 
@@ -46,12 +49,11 @@
       padding: 0 24px;
     }
 
-    /* ── 頂部極簡導覽列 ── */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(252, 247, 241, 0.88);
+      background: rgba(252, 247, 241, 0.9);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
@@ -69,14 +71,15 @@
       color: var(--primary-green);
     }
     .brand-mark img {
-      width: 16px;
+      width: 15px;
       height: auto;
+      opacity: 0.85;
     }
     .brand-mark span {
       font-family: var(--serif-en);
       font-size: 1.25rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
     }
 
     .nav-links {
@@ -91,9 +94,7 @@
       color: var(--primary-green);
       transition: color 0.2s;
     }
-    .nav-links a:hover {
-      color: var(--primary-orange);
-    }
+    .nav-links a:hover { color: var(--primary-orange); }
     .nav-card-btn {
       padding: 7px 16px;
       background: rgba(109, 101, 126, 0.12);
@@ -116,27 +117,6 @@
       position: relative;
       padding: 64px 0 72px;
     }
-    /* 改至左側邊緣，完全避開右側 Logo，向右自然融入紙面 */
-    .hero-pattern {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: min(26%, 240px);
-      height: 100%;
-      pointer-events: none;
-      -webkit-mask-image: linear-gradient(to right, #000 45%, transparent 100%);
-      mask-image: linear-gradient(to right, #000 45%, transparent 100%);
-    }
-    @media (max-width: 768px) {
-      .hero { padding: 44px 0 56px; }
-      .hero-pattern {
-        width: 100%;
-        height: 96px;
-        background-position: center top;
-        -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%);
-        mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, transparent 100%);
-      }
-    }
 
     .hero-grid {
       position: relative;
@@ -155,13 +135,26 @@
     }
 
     .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-family: var(--serif-en);
       font-style: italic;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       letter-spacing: 0.08em;
       color: var(--accent-purple);
       margin-bottom: 10px;
     }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--primary-orange);
+    }
+    @media (max-width: 768px) {
+      .eyebrow::before { display: none; }
+    }
+
     .hero-title {
       font-family: var(--serif-zh);
       font-size: clamp(2.2rem, 5vw, 3.1rem);
@@ -179,16 +172,8 @@
       letter-spacing: 0.04em;
       margin-top: 6px;
     }
-    .hero-desc {
-      margin-top: 22px;
-      max-width: 480px;
-      font-size: 0.98rem;
-      color: var(--primary-green);
-      opacity: 0.88;
-    }
     @media (max-width: 768px) {
       .hero-title { text-indent: 0.24em; }
-      .hero-desc { margin: 18px auto 0; }
     }
 
     .hero-actions {
@@ -216,7 +201,6 @@
       .hero-logo { max-width: 210px; }
     }
 
-    /* ── 按鈕系統 ── */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -244,11 +228,8 @@
       background: rgba(109, 101, 126, 0.12);
       color: var(--primary-green);
     }
-    .btn-soft:hover {
-      background: rgba(217, 140, 48, 0.18);
-    }
+    .btn-soft:hover { background: rgba(217, 140, 48, 0.18); }
 
-    /* ── 滿版波浪分隔線（橫跨整個視窗，不會中途斷掉） ── */
     .wave-divider {
       width: 100%;
       height: 18px;
@@ -256,13 +237,8 @@
       opacity: 0.9;
     }
 
-    /* ── 通用區塊標題 ── */
-    section {
-      padding: 64px 0;
-    }
-    .sec-head {
-      margin-bottom: 36px;
-    }
+    section { padding: 64px 0; }
+    .sec-head { margin-bottom: 36px; }
     .sec-kicker {
       font-family: var(--serif-en);
       font-style: italic;
@@ -280,7 +256,6 @@
       color: var(--primary-green);
     }
 
-    /* ── 關於我與核心專長（無硬框，採暖底微襯） ── */
     .about-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -291,11 +266,11 @@
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
     }
 
-    .about-text p + p {
-      margin-top: 16px;
-    }
     .about-text {
-      font-size: 0.96rem;
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid rgba(109, 101, 126, 0.28);
+      font-size: 0.98rem;
       color: var(--primary-green);
     }
 
@@ -307,7 +282,9 @@
     .discipline-item {
       padding: 20px 24px;
       background: var(--paper-warm);
+      border-left: 3px solid var(--primary-orange);
     }
+    .discipline-item:nth-child(2) { border-left-color: var(--accent-purple); }
     .discipline-item h3 {
       font-family: var(--serif-en);
       font-style: italic;
@@ -335,7 +312,6 @@
       color: var(--primary-green);
     }
 
-    /* ── 精選作品集 ── */
     .works-header {
       display: flex;
       flex-wrap: wrap;
@@ -346,10 +322,7 @@
     }
     .works-header .sec-head { margin-bottom: 0; }
 
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-    }
+    .filter-bar { display: flex; gap: 8px; }
     .filter-btn {
       padding: 6px 14px;
       background: transparent;
@@ -361,9 +334,7 @@
       cursor: pointer;
       transition: color 0.2s, background-color 0.2s;
     }
-    .filter-btn:hover {
-      color: var(--primary-orange);
-    }
+    .filter-btn:hover { color: var(--primary-orange); }
     .filter-btn.active {
       background: var(--primary-green);
       color: var(--paper);
@@ -387,9 +358,7 @@
       flex-direction: column;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
     }
-    .work-card.is-hidden {
-      display: none;
-    }
+    .work-card.is-hidden { display: none; }
     @media (hover: hover) {
       .work-card:hover {
         transform: translateY(-4px);
@@ -411,26 +380,9 @@
       object-fit: cover;
       display: block;
     }
-    .thumb-placeholder {
-      text-align: center;
-      padding: 20px;
-    }
-    .thumb-placeholder img {
-      width: 28px;
-      height: auto;
-      opacity: 0.35;
-      margin: 0 auto 8px;
-    }
-    .thumb-placeholder span {
-      display: block;
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--accent-purple);
-    }
 
     .work-body {
-      padding: 22px 22px 24px;
+      padding: 20px 22px 22px;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -439,26 +391,12 @@
     .work-cat {
       font-family: var(--serif-en);
       font-style: italic;
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--primary-orange);
       letter-spacing: 0.06em;
     }
-    .work-title {
-      font-family: var(--serif-zh);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--primary-green);
-      margin: 4px 0 8px;
-      letter-spacing: 0.06em;
-    }
-    .work-desc {
-      font-size: 0.86rem;
-      color: var(--primary-green);
-      opacity: 0.85;
-      line-height: 1.65;
-    }
     .work-foot {
-      margin-top: 18px;
+      margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -472,11 +410,8 @@
       font-weight: 500;
       transition: color 0.2s;
     }
-    .work-link:hover {
-      color: var(--primary-orange);
-    }
+    .work-link:hover { color: var(--primary-orange); }
 
-    /* ── 聯絡與頁尾 ── */
     .contact-section {
       padding-top: 48px;
       padding-bottom: 64px;
@@ -495,19 +430,12 @@
       letter-spacing: 0.16em;
       margin-top: 4px;
     }
-    .contact-lead p {
-      font-size: 0.92rem;
-      color: var(--accent-purple);
-      margin-top: 8px;
-    }
-
     .contact-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 12px;
     }
-
     .footer-note {
       margin-top: 48px;
       display: flex;
@@ -547,6 +475,135 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    /* ── 燈箱樣式 ── */
+    .lightbox-trigger {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .lightbox-trigger img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .lightbox {
+      margin: auto;
+      padding: 16px;
+      max-width: min(88vw, 900px);
+      max-height: 88dvh;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .lightbox::backdrop {
+      background: rgba(47, 57, 32, 0.82);
+      backdrop-filter: blur(4px);
+    }
+    .lightbox-figure { margin: 0; text-align: center; }
+    .lightbox-figure img {
+      display: block;
+      max-width: min(74vw, 760px);
+      max-height: 68dvh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      background: #FCF7F1;
+    }
+    .lightbox-figure figcaption {
+      margin-top: 10px;
+      color: #FCF7F1;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border: 0;
+      background: #FCF7F1;
+      color: #2F3920;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      background: #D98C30;
+      color: #fff;
+    }
+
+    /* ── 多圖事務用品燈箱 ── */
+    .gallery-trigger {
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+    }
+    .gallery-trigger img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .gallery-nav {
+      width: 38px;
+      height: 38px;
+      border: 0;
+      background: #FCF7F1;
+      color: #2F3920;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .gallery-nav:hover {
+      background: #D98C30;
+      color: #fff;
+    }
+    .gallery-thumbs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .gallery-thumb-btn {
+      width: 52px;
+      height: 40px;
+      padding: 0;
+      border: 2px solid transparent;
+      background: #FCF7F1;
+      opacity: 0.55;
+      cursor: pointer;
+      overflow: hidden;
+      transition: opacity 0.2s, border-color 0.2s;
+    }
+    .gallery-thumb-btn.active {
+      opacity: 1;
+      border-color: #D98C30;
+    }
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
@@ -555,10 +612,11 @@
 </head>
 <body>
 
-  <!-- 導覽列 -->
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand-mark" href="#">
+        <img src="assets/clef.png" alt="">
+        <span>CADENCE</span>
       </a>
       <nav class="nav-links" aria-label="主選單">
         <a class="hide-sm" href="#about">關於我</a>
@@ -570,9 +628,7 @@
   </header>
 
   <main>
-    <!-- Hero 主視覺 -->
     <div class="hero">
-      <div class="hero-pattern" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">Where Design Finds Its Rhythm</p>
@@ -590,10 +646,8 @@
       </div>
     </div>
 
-    <!-- 滿版波浪分隔線 -->
     <div class="wave-divider" aria-hidden="true"></div>
 
-    <!-- 關於我與專長 -->
     <section id="about">
       <div class="container">
         <div class="sec-head">
@@ -632,7 +686,6 @@
       </div>
     </section>
 
-    <!-- 精選作品集 -->
     <section id="works">
       <div class="container">
         <div class="works-header">
@@ -649,60 +702,156 @@
         </div>
 
         <div class="works-grid">
-          <!-- 作品卡片 1（可直接替換為你的實際專案） -->
           <article class="work-card" data-category="design">
             <div class="work-thumb">
-              <!-- 若有作品圖片可改用：<img src="assets/work-1.png" alt="CADENCE 個人品牌識別"> -->
-              <div class="thumb-placeholder">
-                <img src="assets/clef.png" alt="">
-                <span>Brand Identity Suite</span>
-              </div>
+              <img src="assets/Business_Card.png" alt="CADENCE 品牌標誌">
             </div>
             <div class="work-body">
-              <div>
-                <span class="work-cat">Brand &amp; Visual Design</span>
-              </div>
+              <div><span class="work-cat">Brand &amp; Visual Design</span></div>
               <div class="work-foot">
-                <span class="tag">CIS 識別</span>
+                <span class="tag">VI</span>
                 <a class="work-link" href="personal_card.html">查看數位名片 ↗</a>
               </div>
             </div>
           </article>
 
-          <!-- 作品卡片 2 -->
-          <article class="work-card" data-category="dev">
+          <article class="work-card" data-category="design">
             <div class="work-thumb">
-              <div class="thumb-placeholder">
-                <img src="assets/clef.png" alt="">
-                <span>Focus &amp; Habit App</span>
-              </div>
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-gallery='[
+                  {"src":"assets/Envelope.png","caption":"信封設計（Envelope）"},
+                  {"src":"assets/letterhead.png","caption":"A4 信紙設計（Letterhead）"},
+                  {"src":"assets/Memo.png","caption":"便條紙設計（Memo Pad）"},
+                  {"src":"assets/Notebook_1.jpg","caption":"筆記本封面（Notebook Cover）"},
+                  {"src":"assets/Notebook_2.png","caption":"筆記本內頁（Notebook Inner Page）"}
+                ]'
+                aria-label="檢視 CADENCE 事務用品設計全套（共 5 張）"
+              >
+                <img src="assets/Envelope.png" alt="CADENCE 事務用品設計">
+              </button>
             </div>
             <div class="work-body">
-              <div>
-                <span class="work-cat">UI / UX &amp; System Design</span>
-              </div>
+              <div><span class="work-cat">Stationery &amp; Visual Identity</span></div>
               <div class="work-foot">
-                <span class="tag">UX 研究 / 系統架構</span>
-                <a class="work-link" href="#contact">洽詢細節 →</a>
+                <span class="tag">事務用品設計</span>
+                <button
+                  type="button"
+                  class="work-link gallery-trigger"
+                  data-gallery='[
+                    {"src":"assets/Envelope.png","caption":"信封設計（Envelope）"},
+                    {"src":"assets/letterhead.png","caption":"A4 信紙設計（Letterhead）"},
+                    {"src":"assets/Memo.png","caption":"便條紙設計（Memo Pad）"},
+                    {"src":"assets/Notebook_1.png","caption":"筆記本封面（Notebook Cover）"},
+                    {"src":"assets/Notebook_2.png","caption":"筆記本內頁（Notebook Inner Page）"}
+                  ]'
+                  style="background:none;border:0;padding:0;cursor:zoom-in;"
+                >檢視全套 (5) →</button>
               </div>
             </div>
           </article>
 
-          <!-- 作品卡片 3 -->
-          <article class="work-card" data-category="dev">
+          <!-- 週邊產品設計卡片（單圖燈箱） -->
+          <article class="work-card" data-category="design">
             <div class="work-thumb">
-              <div class="thumb-placeholder">
-                <img src="assets/clef.png" alt="">
-                <span>Interactive Experience</span>
-              </div>
+              <button
+                type="button"
+                class="lightbox-trigger"
+                data-full-src="assets/product.jpeg"
+                data-caption="CADENCE 品牌週邊產品設計（托特包、迷你收納包、鍵盤與貼紙）"
+                aria-label="放大檢視週邊產品設計全圖"
+              >
+                <img
+                  src="assets/product.jpeg"
+                  alt="CADENCE 週邊產品設計"
+                  style="height: 100%; object-fit: cover;"
+                >
+              </button>
             </div>
             <div class="work-body">
               <div>
-                <span class="work-cat">Interactive Development</span>
+                <span class="work-cat">Merchandise &amp; Visual Design</span>
+                <h3 class="work-title">週邊產品設計</h3>
+                <p class="work-desc">
+                  CADENCE 品牌生活週邊：帆布托特包、耳機收納包與貼紙套組設計。
+                </p>
               </div>
               <div class="work-foot">
-                <span class="tag">Unity / Web</span>
-                <a class="work-link" href="#contact">洽詢細節 →</a>
+                <span class="tag">Merchandise / Brand</span>
+                <button
+                  type="button"
+                  class="work-link lightbox-trigger"
+                  data-full-src="assets/product.jpeg"
+                  data-caption="CADENCE 品牌週邊產品設計（托特包、耳機收納包、鍵盤與貼紙）"
+                  style="background:none;border:0;padding:0;cursor:zoom-in;"
+                >放大全圖 →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="design">
+            <div class="work-thumb">
+              <button
+                type="button"
+                class="lightbox-trigger"
+                data-full-src="assets/zentangle.jpg"
+                data-caption="纏繞畫"
+                aria-label="放大檢視纏繞畫"
+              >
+                <img src="assets/zentangle.jpg" alt="纏繞畫縮圖">
+              </button>
+            </div>
+            <div class="work-body">
+              <div><span class="work-cat">Visual &amp; Illustration</span></div>
+              <div class="work-foot">
+                <span class="tag">Procreate / Web</span>
+                <button
+                  type="button"
+                  class="work-link lightbox-trigger"
+                  data-full-src="assets/zentangle.jpg"
+                  data-caption="纏繞畫"
+                  style="background:none;border:0;padding:0;cursor:zoom-in;"
+                >放大全圖 →</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="dev">
+            <div class="work-thumb">
+              <img src="assets/p_focus.PNG" alt="專注計時工具">
+            </div>
+            <div class="work-body">
+              <div><span class="work-cat">專注計時工具</span></div>
+              <div class="work-foot">
+                <span class="tag">UX 研究 / 系統架構</span>
+                <a class="work-link" href="works/focus_time_mb.html" target="_blank" rel="noopener">前往 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="dev">
+            <div class="work-thumb">
+              <img src="assets/p_robot.PNG" alt="機器人動畫">
+            </div>
+            <div class="work-body">
+              <div><span class="work-cat">機器人動畫</span></div>
+              <div class="work-foot">
+                <span class="tag">Web</span>
+                <a class="work-link" href="works/robot_anime.html" target="_blank" rel="noopener">前往 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-card" data-category="dev">
+            <div class="work-thumb">
+              <img src="assets/p_firework.PNG" alt="煙火">
+            </div>
+            <div class="work-body">
+              <div><span class="work-cat">煙火</span></div>
+              <div class="work-foot">
+                <span class="tag">Web</span>
+                <a class="work-link" href="works/firework.html" target="_blank" rel="noopener">前往 →</a>
               </div>
             </div>
           </article>
@@ -710,10 +859,8 @@
       </div>
     </section>
 
-    <!-- 滿版波浪分隔線 -->
     <div class="wave-divider" aria-hidden="true"></div>
 
-    <!-- 聯絡方式與頁尾 -->
     <footer id="contact" class="contact-section">
       <div class="container">
         <div class="contact-box">
@@ -736,7 +883,7 @@
         </div>
 
         <div class="footer-note">
-          <span>CADENCE · Where Design Finds Its Rhythm</span>
+          <span>Where Design Finds Its Rhythm</span>
           <p>© 2026 林佳誼 Joyce Lin. All rights reserved.</p>
         </div>
       </div>
@@ -746,7 +893,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // 作品分類篩選
     const filterBtns = document.querySelectorAll('.filter-btn');
     const workCards = document.querySelectorAll('.work-card');
 
@@ -762,7 +908,6 @@
       });
     });
 
-    // 複製 Email 提示
     const toast = document.getElementById('toast');
     let timer;
     const showToast = msg => {
@@ -790,6 +935,128 @@
         showToast('無法複製，請手動選取 1129.joyce.lin@gmail.com');
       }
     });
+  </script>
+
+  <dialog id="img-lightbox" class="lightbox" aria-label="全圖檢視">
+    <button type="button" class="lightbox-close" aria-label="返回">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('img-lightbox');
+      const fullImg = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+      const closeBtn = dialog.querySelector('.lightbox-close');
+      let lastTrigger = null;
+
+      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const thumb = btn.querySelector('img');
+          lastTrigger = btn;
+          fullImg.src = btn.dataset.fullSrc || (thumb ? thumb.src : '');
+          fullImg.alt = thumb ? thumb.alt : '';
+          caption.textContent = btn.dataset.caption || '';
+          dialog.showModal();
+        });
+      });
+
+      function closeLightbox() {
+        dialog.close();
+        fullImg.src = '';
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) closeLightbox();
+      });
+      dialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeLightbox();
+      });
+    })();
+  </script>
+
+  <dialog id="gallery-lightbox" class="lightbox" aria-label="事務用品設計檢視">
+    <button type="button" class="lightbox-close" aria-label="返回">✕</button>
+    <div class="gallery-stage">
+      <button type="button" class="gallery-nav" id="gallery-prev" aria-label="上一張">‹</button>
+      <figure class="lightbox-figure">
+        <img id="gallery-img" src="" alt="">
+        <figcaption id="gallery-caption"></figcaption>
+      </figure>
+      <button type="button" class="gallery-nav" id="gallery-next" aria-label="下一張">›</button>
+    </div>
+    <div class="gallery-thumbs" id="gallery-thumbs"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const dialog = document.getElementById('gallery-lightbox');
+      const imgEl = document.getElementById('gallery-img');
+      const capEl = document.getElementById('gallery-caption');
+      const thumbsEl = document.getElementById('gallery-thumbs');
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+      const closeBtn = dialog.querySelector('.lightbox-close');
+      let items = [];
+      let idx = 0;
+      let lastTrigger = null;
+
+      function render(index) {
+        idx = (index + items.length) % items.length;
+        const current = items[idx];
+        imgEl.src = current.src;
+        imgEl.alt = current.caption;
+        capEl.textContent = `${current.caption}（${idx + 1} / ${items.length}）`;
+        thumbsEl.querySelectorAll('.gallery-thumb-btn').forEach((b, i) => {
+          b.classList.toggle('active', i === idx);
+        });
+      }
+
+      document.querySelectorAll('.gallery-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lastTrigger = btn;
+          items = JSON.parse(btn.dataset.gallery || '[]');
+          if (!items.length) return;
+          thumbsEl.innerHTML = items.map((item) => `
+            <button type="button" class="gallery-thumb-btn" aria-label="切換至 ${item.caption}">
+              <img src="${item.src}" alt="">
+            </button>
+          `).join('');
+          thumbsEl.querySelectorAll('.gallery-thumb-btn').forEach((tb, i) => {
+            tb.addEventListener('click', () => render(i));
+          });
+          render(0);
+          dialog.showModal();
+        });
+      });
+
+      function closeGallery() {
+        dialog.close();
+        imgEl.src = '';
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      prevBtn.addEventListener('click', () => render(idx - 1));
+      nextBtn.addEventListener('click', () => render(idx + 1));
+      closeBtn.addEventListener('click', closeGallery);
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) closeGallery();
+      });
+      dialog.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') render(idx - 1);
+        if (e.key === 'ArrowRight') render(idx + 1);
+      });
+      dialog.addEventListener('cancel', (e) => {
+        e.preventDefault();
+        closeGallery();
+      });
+    })();
   </script>
 </body>
 </html>
