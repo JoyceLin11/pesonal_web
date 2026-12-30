@@ -274,85 +274,75 @@
       color: var(--primary-green);
     }
 
-    /* ── 關於我：互動音律小動畫 ── */
-    .rhythm-widget {
+    /* ── 關於我：品牌譜號微互動 ── */
+    .clef-widget {
       margin-top: 28px;
       display: inline-flex;
       align-items: center;
-      gap: 16px;
-      padding: 14px 20px;
+      gap: 14px;
+      padding: 12px 18px 12px 12px;
       background: var(--paper-warm);
-      border-left: 3px solid var(--primary-orange);
     }
-    .rhythm-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      height: 36px;
+    .clef-orb {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(217, 140, 48, 0.14);
+      display: grid;
+      place-items: center;
       cursor: pointer;
+      transition: transform 0.25s ease, background-color 0.25s ease;
     }
-    .rhythm-bar {
-      width: 5px;
-      height: 12px;
-      border-radius: 99px;
-      background: var(--primary-green);
-      opacity: 0.72;
-      transition: height 0.25s ease, background-color 0.2s ease, opacity 0.2s ease;
-      transform-origin: bottom;
+    .clef-orb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary-orange);
+      opacity: 0;
+      pointer-events: none;
     }
-    .rhythm-widget.is-playing .rhythm-bar {
-      animation: cadenceBeat 1.2s ease-in-out infinite;
+    .clef-widget.is-active .clef-orb::after {
+      animation: clefRipple 2.4s ease-out infinite;
     }
-    .rhythm-bar:nth-child(1) { animation-delay: 0s;    height: 14px; }
-    .rhythm-bar:nth-child(2) { animation-delay: 0.15s; height: 26px; }
-    .rhythm-bar:nth-child(3) { animation-delay: 0.3s;  height: 18px; }
-    .rhythm-bar:nth-child(4) { animation-delay: 0.45s; height: 32px; }
-    .rhythm-bar:nth-child(5) { animation-delay: 0.6s;  height: 20px; }
-    .rhythm-bar:nth-child(6) { animation-delay: 0.75s; height: 14px; }
-    .rhythm-bar:nth-child(7) { animation-delay: 0.9s;  height: 24px; }
-
-    .rhythm-bar:hover {
-      background: var(--primary-orange);
-      opacity: 1;
-      height: 36px !important;
+    .clef-orb img {
+      width: 16px;
+      height: auto;
+      transform-origin: 50% 80%;
+      transition: transform 0.35s ease;
     }
-
-    @keyframes cadenceBeat {
-      0%, 100% { transform: scaleY(0.45); opacity: 0.55; }
-      50%      { transform: scaleY(1.05); opacity: 1; }
+    .clef-widget.is-active .clef-orb img {
+      animation: clefSway 2.4s ease-in-out infinite;
     }
-
-    .rhythm-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .clef-orb:hover {
+      background: rgba(217, 140, 48, 0.24);
+      transform: scale(1.05);
+    }
+    .clef-orb.is-pulse img {
+      transform: rotate(-16deg) scale(1.12);
+    }
+    @keyframes clefSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(7deg); }
+    }
+    @keyframes clefRipple {
+      0%   { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.48); opacity: 0; }
+    }
+    .clef-toggle {
       border: 0;
       background: transparent;
       font-family: var(--serif-en);
       font-style: italic;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       color: var(--primary-green);
       letter-spacing: 0.06em;
       cursor: pointer;
-      padding: 4px 2px;
       transition: color 0.2s;
     }
-    .rhythm-toggle:hover { color: var(--primary-orange); }
-    .rhythm-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-purple);
-      transition: background-color 0.2s, transform 0.2s;
-    }
-    .rhythm-widget.is-playing .rhythm-dot {
-      background: var(--primary-orange);
-      animation: dotPulse 1.2s ease-in-out infinite;
-    }
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.45); }
-    }
+    .clef-toggle:hover { color: var(--primary-orange); }
 
     .discipline-list {
       display: flex;
@@ -755,19 +745,12 @@
               你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理所
             </p>
 
-            <div class="rhythm-widget is-playing" id="rhythm-widget" title="滑過音條或點擊切換律動">
-              <div class="rhythm-bars" id="rhythm-bars" aria-hidden="true">
-                <span class="rhythm-bar"></span>
-                <span class="rhythm-bar"></span>
-                <span class="rhythm-bar"></span>
-                <span class="rhythm-bar"></span>
-                <span class="rhythm-bar"></span>
-                <span class="rhythm-bar"></span>
-                <span class="rhythm-bar"></span>
-              </div>
-              <button type="button" class="rhythm-toggle" id="rhythm-toggle" aria-pressed="true">
-                <span class="rhythm-dot"></span>
-                <span id="rhythm-label">Rhythm On</span>
+            <div class="clef-widget is-active" id="clef-widget">
+              <button type="button" class="clef-orb" id="clef-orb" aria-label="觸發譜號波紋">
+                <img src="assets/clef.png" alt="">
+              </button>
+              <button type="button" class="clef-toggle" id="clef-toggle" aria-pressed="true">
+                Cadence Pulse
               </button>
             </div>
           </div>
@@ -1047,20 +1030,22 @@
       timer = setTimeout(() => toast.classList.remove('show'), 2200);
     };
 
-    // 關於我：音律小動畫切換
-    const rhythmWidget = document.getElementById('rhythm-widget');
-    const rhythmToggle = document.getElementById('rhythm-toggle');
-    const rhythmLabel = document.getElementById('rhythm-label');
-    const rhythmBars = document.getElementById('rhythm-bars');
+    // 關於我：譜號波紋與晃動互動
+    const clefWidget = document.getElementById('clef-widget');
+    const clefOrb = document.getElementById('clef-orb');
+    const clefToggle = document.getElementById('clef-toggle');
 
-    function toggleRhythm() {
-      const playing = rhythmWidget.classList.toggle('is-playing');
-      rhythmToggle.setAttribute('aria-pressed', String(playing));
-      rhythmLabel.textContent = playing ? 'Rhythm On' : 'Rhythm Off';
-    }
+    clefOrb.addEventListener('click', () => {
+      clefOrb.classList.remove('is-pulse');
+      void clefOrb.offsetWidth;
+      clefOrb.classList.add('is-pulse');
+      setTimeout(() => clefOrb.classList.remove('is-pulse'), 360);
+    });
 
-    rhythmToggle.addEventListener('click', toggleRhythm);
-    rhythmBars.addEventListener('click', toggleRhythm);
+    clefToggle.addEventListener('click', () => {
+      const active = clefWidget.classList.toggle('is-active');
+      clefToggle.setAttribute('aria-pressed', String(active));
+    });
 
     // 作品分類篩選
     const filterBtns = document.querySelectorAll('.filter-btn');
