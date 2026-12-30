@@ -323,6 +323,7 @@
       transition: transform 0.35s ease;
       position: relative;
       z-index: 1;
+      filter: sepia(1) saturate(4) hue-rotate(-12deg) brightness(0.95);
     }
     .clef-widget.is-active .clef-orb img {
       animation: clefSway 3.2s ease-in-out infinite;
@@ -697,7 +698,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      * { transition: none !important; animation: none !important; }
+- { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
