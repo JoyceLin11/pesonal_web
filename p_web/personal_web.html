@@ -256,7 +256,6 @@
       color: var(--primary-green);
     }
 
-    /* ── 關於我（含互動頁籤與資訊卡） ── */
     .about-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -267,65 +266,92 @@
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
     }
 
-    .about-tabs {
-      display: inline-flex;
-      gap: 6px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid rgba(47, 57, 32, 0.12);
-      padding-bottom: 8px;
-    }
-    .about-tab {
-      border: 0;
-      background: transparent;
-      font: inherit;
-      font-size: 0.84rem;
-      letter-spacing: 0.08em;
-      padding: 6px 14px;
-      color: var(--accent-purple);
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .about-tab:hover { color: var(--primary-orange); }
-    .about-tab.active {
-      background: var(--primary-green);
-      color: var(--paper);
-    }
-
-    .about-panel {
-      display: none;
+    .about-text {
       position: relative;
       padding-left: 20px;
-      border-left: 2px solid var(--primary-orange);
-      font-size: 0.96rem;
+      border-left: 2px solid rgba(109, 101, 126, 0.28);
+      font-size: 0.98rem;
       color: var(--primary-green);
     }
-    .about-panel.active { display: block; }
-    .about-panel p + p { margin-top: 12px; }
 
-    .about-meta {
-      margin-top: 26px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .meta-box {
-      padding: 14px 16px;
+    /* ── 關於我：互動音律小動畫 ── */
+    .rhythm-widget {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
       background: var(--paper-warm);
+      border-left: 3px solid var(--primary-orange);
     }
-    .meta-label {
-      display: block;
+    .rhythm-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 36px;
+      cursor: pointer;
+    }
+    .rhythm-bar {
+      width: 5px;
+      height: 12px;
+      border-radius: 99px;
+      background: var(--primary-green);
+      opacity: 0.72;
+      transition: height 0.25s ease, background-color 0.2s ease, opacity 0.2s ease;
+      transform-origin: bottom;
+    }
+    .rhythm-widget.is-playing .rhythm-bar {
+      animation: cadenceBeat 1.2s ease-in-out infinite;
+    }
+    .rhythm-bar:nth-child(1) { animation-delay: 0s;    height: 14px; }
+    .rhythm-bar:nth-child(2) { animation-delay: 0.15s; height: 26px; }
+    .rhythm-bar:nth-child(3) { animation-delay: 0.3s;  height: 18px; }
+    .rhythm-bar:nth-child(4) { animation-delay: 0.45s; height: 32px; }
+    .rhythm-bar:nth-child(5) { animation-delay: 0.6s;  height: 20px; }
+    .rhythm-bar:nth-child(6) { animation-delay: 0.75s; height: 14px; }
+    .rhythm-bar:nth-child(7) { animation-delay: 0.9s;  height: 24px; }
+
+    .rhythm-bar:hover {
+      background: var(--primary-orange);
+      opacity: 1;
+      height: 36px !important;
+    }
+
+    @keyframes cadenceBeat {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.55; }
+      50%      { transform: scaleY(1.05); opacity: 1; }
+    }
+
+    .rhythm-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
       font-family: var(--serif-en);
       font-style: italic;
-      font-size: 0.85rem;
-      color: var(--primary-orange);
-      letter-spacing: 0.05em;
-    }
-    .meta-value {
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 0.95rem;
       color: var(--primary-green);
-      margin-top: 2px;
-      display: block;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: color 0.2s;
+    }
+    .rhythm-toggle:hover { color: var(--primary-orange); }
+    .rhythm-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .rhythm-widget.is-playing .rhythm-dot {
+      background: var(--primary-orange);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.45); }
     }
 
     .discipline-list {
@@ -337,15 +363,8 @@
       padding: 20px 24px;
       background: var(--paper-warm);
       border-left: 3px solid var(--primary-orange);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .discipline-item:nth-child(2) { border-left-color: var(--accent-purple); }
-    @media (hover: hover) {
-      .discipline-item:hover {
-        transform: translateX(4px);
-        box-shadow: 0 10px 24px -16px rgba(47, 57, 32, 0.22);
-      }
-    }
     .discipline-item h3 {
       font-family: var(--serif-en);
       font-style: italic;
@@ -371,21 +390,6 @@
       padding: 3px 10px;
       background: rgba(47, 57, 32, 0.07);
       color: var(--primary-green);
-    }
-    .tag-btn {
-      border: 0;
-      font: inherit;
-      font-size: 0.74rem;
-      letter-spacing: 0.05em;
-      padding: 4px 10px;
-      background: rgba(47, 57, 32, 0.07);
-      color: var(--primary-green);
-      cursor: pointer;
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .tag-btn:hover {
-      background: var(--primary-orange);
-      color: #fff;
     }
 
     .works-header {
@@ -696,7 +700,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      * { transition: none !important; }
+      * { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
@@ -746,70 +750,45 @@
         </div>
 
         <div class="about-grid">
-          <div>
-            <div class="about-tabs" role="tablist" aria-label="自我介紹分類">
-              <button class="about-tab active" type="button" data-about="intro">背景簡介</button>
-              <button class="about-tab" type="button" data-about="design">設計思維</button>
-              <button class="about-tab" type="button" data-about="dev">開發實務</button>
-            </div>
+          <div class="about-text">
+            <p>
+              你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理所
+            </p>
 
-            <div class="about-panel active" data-panel="intro">
-              <p>
-                你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前就讀於資管系數位內容與科技管理研究所。
-              </p>
-              <p>
-                喜歡在理性架構與感性視覺之間尋找平衡，讓介面設計既有清晰的操作動線，也保有溫度與個人節奏。
-              </p>
-            </div>
-
-            <div class="about-panel" data-panel="design">
-              <p>
-                從品牌識別 CADENCE 的低音譜號與貓咪曲線出發，擅長運用暖紙色系、留白比例與字體層級，打造安靜而有記憶點的視覺畫面。
-              </p>
-              <p>
-                作品涵蓋品牌 VI、事務用品延展、數位插畫與生活週邊應用。
-              </p>
-            </div>
-
-            <div class="about-panel" data-panel="dev">
-              <p>
-                具備前端切版與程式開發背景，能將靜態視覺稿實際轉化為響應式網頁與互動式工具，並注重瀏覽動線與細節體驗。
-              </p>
-              <p>
-                習慣以模組化思維整理版面與素材，讓作品能穩定運作於不同裝置。
-              </p>
-            </div>
-
-            <div class="about-meta">
-              <div class="meta-box">
-                <span class="meta-label">Education</span>
-                <span class="meta-value">彰師大 資管所 數位內容組</span>
+            <div class="rhythm-widget is-playing" id="rhythm-widget" title="滑過音條或點擊切換律動">
+              <div class="rhythm-bars" id="rhythm-bars" aria-hidden="true">
+                <span class="rhythm-bar"></span>
+                <span class="rhythm-bar"></span>
+                <span class="rhythm-bar"></span>
+                <span class="rhythm-bar"></span>
+                <span class="rhythm-bar"></span>
+                <span class="rhythm-bar"></span>
+                <span class="rhythm-bar"></span>
               </div>
-              <div class="meta-box">
-                <span class="meta-label">Brand Concept</span>
-                <span class="meta-value">CADENCE 設計 × 節奏感</span>
-              </div>
+              <button type="button" class="rhythm-toggle" id="rhythm-toggle" aria-pressed="true">
+                <span class="rhythm-dot"></span>
+                <span id="rhythm-label">Rhythm On</span>
+              </button>
             </div>
           </div>
 
           <div class="discipline-list">
             <div class="discipline-item">
               <h3>Visual &amp; Brand Design</h3>
-              <p>數位插畫、UI 介面視覺與版面設計（點擊標籤查看說明）。</p>
+              <p>數位插畫、UI 介面視覺與版面設計。</p>
               <div class="tags">
-                <button class="tag-btn" type="button" data-tip="Procreate：用於纏繞畫與數位插畫創作">Procreate</button>
-                <button class="tag-btn" type="button" data-tip="UI / UX：著重資訊層級、留白與瀏覽動線">UI / UX</button>
-                <button class="tag-btn" type="button" data-tip="Brand VI：CADENCE 識別、事務用品與週邊延伸">Brand VI</button>
+                <span class="tag">Procreate</span>
+                <span class="tag">UI / UX</span>
               </div>
             </div>
 
             <div class="discipline-item">
               <h3>Interactive &amp; Web Development</h3>
-              <p>資訊系統開發與網頁設計（點擊標籤查看說明）。</p>
+              <p>資訊系統開發與網頁設計</p>
               <div class="tags">
-                <button class="tag-btn" type="button" data-tip="HTML / CSS / JS：響應式作品集與燈箱互動實作">HTML / CSS / JS</button>
-                <button class="tag-btn" type="button" data-tip="C# / .NET：後端邏輯與資訊系統開發">C# / .NET</button>
-                <button class="tag-btn" type="button" data-tip="Unity：互動內容與多媒體專案應用">Unity</button>
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">C# / .NET</span>
+                <span class="tag">Unity</span>
               </div>
             </div>
           </div>
@@ -1065,26 +1044,23 @@
       toast.textContent = msg;
       toast.classList.add('show');
       clearTimeout(timer);
-      timer = setTimeout(() => toast.classList.remove('show'), 2400);
+      timer = setTimeout(() => toast.classList.remove('show'), 2200);
     };
 
-    // 關於我：頁籤切換
-    const aboutTabs = document.querySelectorAll('.about-tab');
-    const aboutPanels = document.querySelectorAll('.about-panel');
-    aboutTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.about;
-        aboutTabs.forEach(t => t.classList.toggle('active', t === tab));
-        aboutPanels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
-      });
-    });
+    // 關於我：音律小動畫切換
+    const rhythmWidget = document.getElementById('rhythm-widget');
+    const rhythmToggle = document.getElementById('rhythm-toggle');
+    const rhythmLabel = document.getElementById('rhythm-label');
+    const rhythmBars = document.getElementById('rhythm-bars');
 
-    // 技能標籤點擊提示
-    document.querySelectorAll('.tag-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        showToast(btn.dataset.tip);
-      });
-    });
+    function toggleRhythm() {
+      const playing = rhythmWidget.classList.toggle('is-playing');
+      rhythmToggle.setAttribute('aria-pressed', String(playing));
+      rhythmLabel.textContent = playing ? 'Rhythm On' : 'Rhythm Off';
+    }
+
+    rhythmToggle.addEventListener('click', toggleRhythm);
+    rhythmBars.addEventListener('click', toggleRhythm);
 
     // 作品分類篩選
     const filterBtns = document.querySelectorAll('.filter-btn');
