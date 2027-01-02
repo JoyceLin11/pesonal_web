@@ -81,8 +81,10 @@
       height: 1px; background: var(--orange); transform: scaleX(0);
       transform-origin: right; transition: transform .3s var(--ease);
     }
-    .nav-links a:hover { color: var(--orange); }
-    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-links a:hover,
+    .nav-links a.is-current { color: var(--orange); }
+    .nav-links a:hover::after,
+    .nav-links a.is-current::after { transform: scaleX(1); transform-origin: left; }
     .nav-card-btn { padding: 7px 15px; background: rgba(109,101,126,.12); transition: .25s ease; }
     .nav-card-btn:hover { background: var(--orange); color: white; }
     .menu-toggle { display: none; border: 0; background: transparent; color: var(--green); font-size: 1.35rem; cursor: pointer; }
@@ -165,6 +167,11 @@
     .clef-orb.is-pulse img { animation: clefTap .42s ease !important; }
     .sound-wave { position: absolute; width: 230px; height: 90px; opacity: .38; }
     .sound-wave path { fill: none; stroke: var(--orange); stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 3 7; animation: dashFlow 12s linear infinite; }
+    .clef-float-note {
+      position: absolute; left: 50%; top: 50%; z-index: 2;
+      color: var(--orange); font: italic 1.15rem var(--serif-en);
+      pointer-events: none; animation: clefNoteRise 1.15s var(--ease) forwards;
+    }
     .discipline-list { display: flex; flex-direction: column; gap: 18px; }
     .discipline-item {
       padding: 20px 24px; background: var(--paper-warm); border-left: 3px solid var(--orange);
@@ -187,6 +194,10 @@
     }
     .filter-btn:hover { color: var(--orange); }
     .filter-btn.active { background: var(--green); color: var(--paper); }
+    .filter-count {
+      margin-left: 4px; font: italic .76rem var(--serif-en); opacity: .68;
+    }
+    .filter-btn.active .filter-count { opacity: .88; }
     .works-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
     .work-card {
       display: flex; flex-direction: column; min-width: 0; background: var(--paper-warm);
@@ -278,6 +289,11 @@
     @keyframes noteFloat { 0%,100% { transform: translate3d(0,0,0) rotate(-8deg); } 50% { transform: translate3d(9px,-15px,0) rotate(8deg); } }
     @keyframes clefSway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
     @keyframes clefTap { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(-17deg) scale(1.16); } 100% { transform: rotate(0) scale(1); } }
+    @keyframes clefNoteRise {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.75); }
+      20% { opacity: .9; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--nx)), calc(-50% + var(--ny))) rotate(var(--nr)) scale(1.1); }
+    }
     @keyframes ringPulse { 0% { transform: scale(.72); opacity: .55; } 100% { transform: scale(1.42); opacity: 0; } }
     @keyframes dashFlow { to { stroke-dashoffset: -120; } }
     @keyframes cardEnter { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -329,7 +345,6 @@
       }
       .reveal { opacity: 1; transform: none; }
     }
-
 
     /* 混合動態層：柔光、流線、微互動與立體懸浮 */
     :root { --pointer-x: 50vw; --pointer-y: 50vh; }
@@ -416,10 +431,9 @@
     @keyframes cueLine { 0%,100%{transform:scaleX(.55);transform-origin:left} 50%{transform:scaleX(1);transform-origin:left} }
     @media (max-width:768px) { .contact-box::before{right:5%;top:-28px;font-size:3.8rem} .hero::before{width:92vw} }
     @media (prefers-reduced-motion:reduce) {
-      body::after,.hero::before,.hero-logo-wrap::before,.hero-logo-wrap::after,.wave-divider::after,.contact-box::before,.motion-spark { display:none!important; }
+      body::after,.hero::before,.hero-logo-wrap::before,.hero-logo-wrap::after,.wave-divider::after,.contact-box::before,.motion-spark,.clef-float-note { display:none!important; }
       .work-card { transform:none!important; }
     }
-
   </style>
 </head>
 <body>
@@ -668,10 +682,15 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
       }
 
-      // 導覽列、閱讀進度與回到頂部
+      // 導覽列、閱讀進度、區塊高亮（Scroll Spy）與回到頂部
       const navbar = document.getElementById('navbar');
       const progress = document.getElementById('progress-bar');
       const backTop = document.getElementById('back-top');
+      const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+      const trackedSections = sectionLinks
+        .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+        .filter(item => item.el);
+
       let scrollTicking = false;
       function updateScrollUI() {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -679,6 +698,21 @@
         progress.style.width = `${percent}%`;
         navbar.classList.toggle('scrolled', window.scrollY > 8);
         backTop.classList.toggle('visible', window.scrollY > 480);
+
+        const scrollPos = window.scrollY + 140;
+        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        let currentId = '';
+        if (nearBottom) {
+          currentId = 'contact';
+        } else {
+          trackedSections.forEach(({ el }) => {
+            if (scrollPos >= el.offsetTop) currentId = el.id;
+          });
+        }
+        sectionLinks.forEach(link => {
+          link.classList.toggle('is-current', link.getAttribute('href') === `#${currentId}`);
+        });
+
         scrollTicking = false;
       }
       window.addEventListener('scroll', () => {
@@ -732,21 +766,74 @@
         revealItems.forEach(item => item.classList.add('in-view'));
       }
 
-      // 譜號點擊互動
+      // 譜號點擊互動：切換動畫＋輕柔音符＋飄散音符
       const clefWidget = document.getElementById('clef-widget');
       const clefOrb = document.getElementById('clef-orb');
+      let audioCtx = null;
+      const chimeScale = [261.63, 329.63, 392.00, 493.88, 587.33]; // Cmaj9 溫暖和弦音階
+      let chimeStep = 0;
+
+      function playSoftChime() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const freq = chimeScale[chimeStep % chimeScale.length];
+        chimeStep += 1;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.065, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      }
+
+      function spawnClefNote() {
+        if (reduceMotion) return;
+        const symbols = ['♪', '♫', '♩', '✧'];
+        const note = document.createElement('span');
+        note.className = 'clef-float-note';
+        note.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        note.style.setProperty('--nx', `${(Math.random() - 0.5) * 90}px`);
+        note.style.setProperty('--ny', `${-45 - Math.random() * 35}px`);
+        note.style.setProperty('--nr', `${(Math.random() - 0.5) * 32}deg`);
+        clefWidget.appendChild(note);
+        note.addEventListener('animationend', () => note.remove(), { once: true });
+      }
+
       clefOrb.addEventListener('click', () => {
         clefOrb.classList.remove('is-pulse');
         void clefOrb.offsetWidth;
         clefOrb.classList.add('is-pulse');
         const active = clefWidget.classList.toggle('is-active');
         clefOrb.setAttribute('aria-pressed', String(active));
+        playSoftChime();
+        spawnClefNote();
       });
 
-      // 作品分類：保留原卡片，加入淡入轉場
+      // 作品分類：自動計算件數＋淡入轉場
       const filterButtons = document.querySelectorAll('.filter-btn');
       const workCards = document.querySelectorAll('.work-card');
       filterButtons.forEach(button => {
+        const filter = button.dataset.filter;
+        const count = filter === 'all'
+          ? workCards.length
+          : Array.from(workCards).filter(card => card.dataset.category === filter).length;
+        const badge = document.createElement('span');
+        badge.className = 'filter-count';
+        badge.textContent = count;
+        button.appendChild(badge);
+
         button.addEventListener('click', () => {
           const target = button.dataset.filter;
           filterButtons.forEach(btn => {
@@ -755,6 +842,7 @@
             btn.setAttribute('aria-pressed', String(selected));
           });
           workCards.forEach((card, index) => {
+            card.style.transform = '';
             const match = target === 'all' || card.dataset.category === target;
             if (!match) {
               card.classList.add('is-hidden');
@@ -879,7 +967,6 @@
       });
       galleryDialog.addEventListener('cancel', event => { event.preventDefault(); closeGallery(); });
 
-
       // 豐富但克制的互動：游標柔光、卡片微傾斜與點擊星屑
       const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       if (finePointer && !reduceMotion) {
@@ -923,11 +1010,22 @@
         });
       }
 
-      // 讓作品篩選後的卡片回到自然狀態，避免殘留傾斜角度
-      filterButtons.forEach(button => button.addEventListener('click', () => {
-        workCards.forEach(card => { card.style.transform = ''; });
-      }));
+      // 切換分頁標題小彩蛋
+      const originalTitle = document.title;
+      document.addEventListener('visibilitychange', () => {
+        document.title = document.hidden ? '♪ CADENCE｜等你回來感受節奏' : originalTitle;
+      });
 
+      // 開發者工具（Console）品牌彩蛋
+      console.log(
+        '%c ♪ CADENCE %c Where Design Finds Its Rhythm ',
+        'background:#2F3920; color:#FCF7F1; padding:6px 10px; font-weight:600; letter-spacing:2px;',
+        'background:#D98C30; color:#FCF7F1; padding:6px 10px; font-style:italic;'
+      );
+      console.log(
+        '%c嗨！謝謝你打開開發者工具 👀 歡迎透過 1129.joyce.lin@gmail.com 找林佳誼（Joyce）交流！',
+        'color:#6D657E; font-size:12px; padding:4px 0;'
+      );
     })();
   </script>
 </body>
