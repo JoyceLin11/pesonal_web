@@ -56,7 +56,6 @@
     img { max-width: 100%; }
     .container { width: min(100% - 48px, 1020px); margin-inline: auto; }
 
-    /* 導覽列與閱讀進度 */
     .navbar {
       position: sticky; top: 0; z-index: 50;
       background: rgba(252,247,241,.88);
@@ -134,7 +133,6 @@
     .btn-soft { background: rgba(109,101,126,.12); color: var(--green); }
     .btn-soft:hover { background: rgba(217,140,48,.18); }
 
-    /* 漂浮裝飾 */
     .float-note {
       position: absolute; color: var(--orange); opacity: .48; pointer-events: none;
       font: italic 1.35rem var(--serif-en); animation: noteFloat 8s ease-in-out infinite;
@@ -256,7 +254,6 @@
     .work-link { border: 0; background: transparent; color: var(--green); text-decoration: none; font-size: .8rem; font-weight: 500; cursor: pointer; transition: color .2s ease, transform .25s var(--ease); }
     .work-link:hover { color: var(--orange); transform: translateX(3px); }
 
-    /* 聯絡 */
     .contact-section { padding: 64px 0 64px; }
     .contact-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; position: relative; }
     .contact-lead, .contact-links { position: relative; z-index: 1; }
@@ -265,7 +262,6 @@
     .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; color: var(--purple); font-size: .78rem; letter-spacing: .05em; }
     .footer-note span { font: italic .92rem var(--serif-en); }
 
-    /* 燈箱與相簿 */
     .lightbox {
       margin: auto; padding: 16px; max-width: min(90vw, 920px); max-height: 90dvh;
       border: 0; background: transparent; overflow: visible;
@@ -305,7 +301,6 @@
     .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
     .back-top img { width: 17px; height: 24px; object-fit: contain; }
 
-    /* 進場動畫 */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
     .reveal.in-view { opacity: 1; transform: translateY(0); }
     .reveal-delay-1 { transition-delay: .1s; }
@@ -833,9 +828,8 @@
         revealItems.forEach(item => item.classList.add('in-view'));
       }
 
-      // 柔和樂音（Web Audio API）與飄散音符工具
       let audioCtx = null;
-      const chimeScale = [261.63, 329.63, 392.00, 493.88, 587.33]; // Cmaj9 溫暖音階
+      const chimeScale = [261.63, 329.63, 392.00, 493.88, 587.33]; 
       let chimeStep = 0;
 
       function playSoftChime() {
@@ -876,7 +870,6 @@
         note.addEventListener('animationend', () => note.remove(), { once: true });
       }
 
-      // 首頁 Logo 點擊彩蛋
       const heroLogo = document.getElementById('hero-logo');
       const heroLogoWrap = document.getElementById('hero-logo-wrap');
       heroLogo.addEventListener('click', () => {
@@ -899,7 +892,6 @@
         showToast('你好，歡迎來到 CADENCE ♪');
       });
 
-      // 譜號互動＋自動飄出音符
       const clefWidget = document.getElementById('clef-widget');
       const clefOrb = document.getElementById('clef-orb');
 
@@ -921,7 +913,6 @@
         spawnNoteIn(clefWidget, 100, 60);
       });
 
-      // 作品分類：自動計算件數＋淡入轉場
       const filterButtons = document.querySelectorAll('.filter-btn');
       const workCards = document.querySelectorAll('.work-card');
       filterButtons.forEach(button => {
@@ -959,7 +950,6 @@
         });
       });
 
-      // Email 複製
       document.getElementById('copy-email').addEventListener('click', async function () {
         const email = this.dataset.copy;
         try {
@@ -981,7 +971,6 @@
         }
       });
 
-      // 單張圖片燈箱
       const imageDialog = document.getElementById('img-lightbox');
       const fullImg = document.getElementById('lightbox-img');
       const imageCaption = document.getElementById('lightbox-caption');
@@ -1005,7 +994,6 @@
       imageDialog.addEventListener('click', event => { if (event.target === imageDialog) closeImageDialog(); });
       imageDialog.addEventListener('cancel', event => { event.preventDefault(); closeImageDialog(); });
 
-      // 事務用品相簿
       const galleryItems = [
         { src: 'assets/Envelope.png', caption: '信封設計（Envelope）' },
         { src: 'assets/letterhead.png', caption: 'A4 信紙設計（Letterhead）' },
@@ -1067,7 +1055,6 @@
       });
       galleryDialog.addEventListener('cancel', event => { event.preventDefault(); closeGallery(); });
 
-      // 強化互動層：游標柔光、卡片聚光燈與 3D 傾斜、微磁吸按鈕、點擊水波紋與星屑
       if (finePointer && !reduceMotion) {
         let pointerFrame = 0;
         window.addEventListener('pointermove', event => {
@@ -1081,7 +1068,6 @@
         }, { passive:true });
         document.addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
 
-        // 作品卡片聚光燈 + 3D 傾斜
         document.querySelectorAll('.work-card').forEach(card => {
           card.addEventListener('pointermove', event => {
             if (card.classList.contains('is-hidden')) return;
@@ -1097,7 +1083,6 @@
           card.addEventListener('pointerleave', () => { card.style.transform = ''; });
         });
 
-        // 專長區塊聚光燈
         document.querySelectorAll('.discipline-item').forEach(item => {
           item.addEventListener('pointermove', event => {
             const rect = item.getBoundingClientRect();
@@ -1106,7 +1091,6 @@
           });
         });
 
-        // 微磁吸按鈕
         document.querySelectorAll('.btn, .back-top').forEach(el => {
           el.addEventListener('pointermove', event => {
             const rect = el.getBoundingClientRect();
@@ -1117,7 +1101,6 @@
           el.addEventListener('pointerleave', () => { el.style.transform = ''; });
         });
 
-        // 點擊水波紋 + 星屑擴散
         document.addEventListener('click', event => {
           if (event.target.closest('button, a, input, textarea, select')) {
             const ripple = document.createElement('span');
@@ -1141,10 +1124,9 @@
         });
       }
 
-      // 切換分頁標題小彩蛋
       const originalTitle = document.title;
       document.addEventListener('visibilitychange', () => {
-        document.title = document.hidden ? '♪ CADENCE｜等你回來感受節奏' : originalTitle;
+        document.title = document.hidden ? '♪ CADENCE: originalTitle;
       });
     })();
   </script>
