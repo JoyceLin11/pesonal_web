@@ -4,736 +4,459 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FCF7F1">
+  <meta name="description" content="林佳誼 Joyce Lin｜個人設計與開發作品集">
   <title>林佳誼｜個人作品集</title>
   <link rel="icon" href="assets/clef.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --paper: #FCF7F1;
       --paper-warm: #F5EDE2;
-      --primary-orange: #D98C30;
-      --primary-green: #2F3920;
-      --accent-purple: #6D657E;
+      --orange: #D98C30;
+      --green: #2F3920;
+      --purple: #6D657E;
       --serif-en: 'Cormorant Garamond', Georgia, serif;
       --serif-zh: 'Noto Serif TC', serif;
       --sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --ease: cubic-bezier(.22, 1, .36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html {
       scroll-behavior: smooth;
-      background-color: var(--paper);
-      color: var(--primary-green);
+      scroll-padding-top: 84px;
+      background: var(--paper);
+      color: var(--green);
       font-family: var(--sans);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-
     body {
       min-height: 100dvh;
-      background-color: var(--paper);
-      background-image:
-        radial-gradient(circle at 88% 12%, rgba(217, 140, 48, 0.08), transparent 36%),
-        radial-gradient(circle at 14% 78%, rgba(109, 101, 126, 0.07), transparent 40%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
       overflow-x: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(217,140,48,.075), transparent 36%),
+        radial-gradient(circle at 14% 78%, rgba(109,101,126,.065), transparent 40%),
+        var(--paper);
     }
-
-    .container {
-      width: 100%;
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(252, 247, 241, 0.9);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-    }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--primary-green);
-    }
-    .brand-mark img {
-      width: 15px;
-      height: auto;
-      opacity: 0.85;
-    }
-    .brand-mark span {
-      font-family: var(--serif-en);
-      font-size: 1.25rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .nav-links a {
-      text-decoration: none;
-      font-size: 0.88rem;
-      letter-spacing: 0.08em;
-      color: var(--primary-green);
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--primary-orange); }
-    .nav-card-btn {
-      padding: 7px 16px;
-      background: rgba(109, 101, 126, 0.12);
-      color: var(--primary-green) !important;
-      font-size: 0.82rem !important;
-      transition: background-color 0.2s, color 0.2s !important;
-    }
-    .nav-card-btn:hover {
-      background: var(--primary-orange) !important;
-      color: #fff !important;
-    }
-
-    @media (max-width: 600px) {
-      .nav-links { gap: 14px; }
-      .nav-links .hide-sm { display: none; }
-    }
-
-    /* ── 首屏主視覺區 ── */
-    .hero {
-      position: relative;
-      padding: 64px 0 72px;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      align-items: center;
-      gap: 40px;
-    }
-    @media (max-width: 768px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 28px;
-      }
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-size: 1.12rem;
-      letter-spacing: 0.08em;
-      color: var(--accent-purple);
-      margin-bottom: 10px;
-    }
-    .eyebrow::before {
+    body::before {
       content: "";
-      width: 24px;
-      height: 1px;
-      background: var(--primary-orange);
-    }
-    @media (max-width: 768px) {
-      .eyebrow::before { display: none; }
-    }
-
-    .hero-title {
-      font-family: var(--serif-zh);
-      font-size: clamp(2.2rem, 5vw, 3.1rem);
-      font-weight: 600;
-      letter-spacing: 0.24em;
-      color: var(--primary-green);
-      line-height: 1.25;
-    }
-    .hero-role {
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(1.3rem, 2.6vw, 1.65rem);
-      color: var(--primary-orange);
-      letter-spacing: 0.04em;
-      margin-top: 6px;
-    }
-    @media (max-width: 768px) {
-      .hero-title { text-indent: 0.24em; }
-    }
-
-    .hero-actions {
-      margin-top: 30px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    @media (max-width: 768px) {
-      .hero-actions { justify-content: center; }
-    }
-
-    .hero-logo-wrap {
-      display: flex;
-      justify-content: center;
-    }
-    .hero-logo {
-      width: 100%;
-      max-width: 280px;
-      height: auto;
-      display: block;
-    }
-    @media (max-width: 768px) {
-      .hero-logo-wrap { order: -1; }
-      .hero-logo { max-width: 210px; }
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 24px;
-      font: inherit;
-      font-size: 0.86rem;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: background-color 0.22s, color 0.22s, transform 0.15s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--primary-green);
-      color: var(--paper);
-    }
-    .btn-primary:hover {
-      background: var(--primary-orange);
-      color: #fff;
-    }
-    .btn-soft {
-      background: rgba(109, 101, 126, 0.12);
-      color: var(--primary-green);
-    }
-    .btn-soft:hover { background: rgba(217, 140, 48, 0.18); }
-
-    .wave-divider {
-      width: 100%;
-      height: 18px;
-      background: url("assets/divider.png") center center / auto 17px repeat-x;
-      opacity: 0.9;
-    }
-
-    section { padding: 64px 0; }
-    .sec-head { margin-bottom: 36px; }
-    .sec-kicker {
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-size: 1.05rem;
-      letter-spacing: 0.1em;
-      color: var(--primary-orange);
-      display: block;
-      margin-bottom: 4px;
-    }
-    .sec-title {
-      font-family: var(--serif-zh);
-      font-size: 1.65rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      color: var(--primary-green);
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 44px;
-      align-items: start;
-    }
-    @media (max-width: 768px) {
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-    }
-
-    .about-text {
-      position: relative;
-      padding-left: 20px;
-      border-left: 2px solid rgba(109, 101, 126, 0.28);
-      font-size: 0.98rem;
-      color: var(--primary-green);
-    }
-
-    .clef-widget {
-      position: relative;
-      margin-top: 24px;
-      width: 100%;
-      height: 210px;
-      background: transparent;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .clef-orb {
-      position: relative;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      border: 0;
-      background: transparent;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.28s ease;
-    }
-    .clef-widget.is-active .clef-orb {
-      animation: clefDrift 6.4s ease-in-out infinite;
-    }
-    .clef-orb::before,
-    .clef-orb::after {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(217, 140, 48, 0.55);
-      opacity: 0;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
       pointer-events: none;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
     }
-    .clef-widget.is-active .clef-orb::before {
-      animation: clefRipple 3.2s ease-out infinite;
-    }
-    .clef-widget.is-active .clef-orb::after {
-      animation: clefRipple 3.2s ease-out 1.6s infinite;
-    }
-    .clef-orb img {
-      width: 60px;
-      height: auto;
-      transform-origin: 50% 82%;
-      transition: transform 0.35s ease;
-      position: relative;
-      z-index: 1;
-      filter: sepia(1) saturate(4) hue-rotate(-12deg) brightness(0.95);
-    }
-    .clef-widget.is-active .clef-orb img {
-      animation: clefSway 3.2s ease-in-out infinite;
-    }
-    .clef-orb:hover {
-      transform: scale(1.06);
-    }
-    .clef-orb.is-pulse img {
-      transform: rotate(-16deg) scale(1.16);
-    }
-    .clef-widget:not(.is-active) .clef-orb::before,
-    .clef-widget:not(.is-active) .clef-orb::after {
-      opacity: 0;
-      animation: none;
-    }
-    @keyframes clefDrift {
-      0%, 100% { transform: translate(0px, 0px); }
-      25%      { transform: translate(18px, -8px); }
-      50%      { transform: translate(6px, 9px); }
-      75%      { transform: translate(-16px, -4px); }
-    }
-    @keyframes clefSway {
-      0%, 100% { transform: rotate(-5deg); }
-      50%      { transform: rotate(8deg); }
-    }
-    @keyframes clefRipple {
-      0%   { transform: scale(0.88); opacity: 0.55; }
-      100% { transform: scale(1.38); opacity: 0; }
-    }
+    a { color: inherit; }
+    button { font: inherit; }
+    img { max-width: 100%; }
+    .container { width: min(100% - 48px, 1020px); margin-inline: auto; }
 
-    .discipline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    /* 導覽列與閱讀進度 */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(252,247,241,.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: box-shadow .3s ease, background .3s ease;
     }
+    .navbar.scrolled { box-shadow: 0 8px 28px rgba(47,57,32,.07); background: rgba(252,247,241,.96); }
+    .progress-track { height: 2px; background: rgba(47,57,32,.06); }
+    .progress-bar { height: 100%; width: 0; background: var(--orange); transform-origin: left; }
+    .nav-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .brand-mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--green); }
+    .brand-mark img { width: 15px; opacity: .85; }
+    .brand-mark span { font: 600 1.25rem var(--serif-en); letter-spacing: .18em; }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      position: relative; text-decoration: none; font-size: .86rem;
+      letter-spacing: .07em; transition: color .2s ease;
+    }
+    .nav-links a:not(.nav-card-btn)::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -5px;
+      height: 1px; background: var(--orange); transform: scaleX(0);
+      transform-origin: right; transition: transform .3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-card-btn { padding: 7px 15px; background: rgba(109,101,126,.12); transition: .25s ease; }
+    .nav-card-btn:hover { background: var(--orange); color: white; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--green); font-size: 1.35rem; cursor: pointer; }
+
+    /* 首頁 */
+    .hero { position: relative; isolation: isolate; padding: 76px 0 84px; overflow: hidden; }
+    .hero-glow {
+      position: absolute; z-index: -1; width: 360px; height: 360px; border-radius: 50%;
+      left: var(--glow-x, 76%); top: var(--glow-y, 12%);
+      transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(217,140,48,.13), rgba(217,140,48,0) 68%);
+      pointer-events: none; transition: left .7s ease-out, top .7s ease-out;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 40px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 12px;
+      color: var(--purple); font: italic 1.12rem var(--serif-en); letter-spacing: .08em;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--orange); }
+    .hero-title {
+      font: 600 clamp(2.2rem,5vw,3.1rem)/1.25 var(--serif-zh);
+      letter-spacing: .24em; color: var(--green);
+    }
+    .hero-role { margin-top: 7px; color: var(--orange); font: italic 600 clamp(1.3rem,2.6vw,1.65rem) var(--serif-en); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-logo-wrap { display: flex; justify-content: center; position: relative; }
+    .hero-logo { display: block; width: 100%; max-width: 280px; height: auto; animation: logoFloat 7s ease-in-out infinite; }
+    .hero-copy > * { opacity: 0; transform: translateY(18px); animation: intro .8s var(--ease) forwards; }
+    .hero-copy .hero-title { animation-delay: .12s; }
+    .hero-copy .hero-role { animation-delay: .25s; }
+    .hero-copy .hero-actions { animation-delay: .4s; }
+    .hero-copy .eyebrow { animation-delay: 0s; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 23px; border: 0; text-decoration: none; cursor: pointer;
+      font-size: .86rem; letter-spacing: .07em;
+      transition: transform .25s var(--ease), background .25s ease, color .25s ease, box-shadow .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--green); color: var(--paper); }
+    .btn-primary:hover { background: var(--orange); color: white; box-shadow: 0 9px 22px rgba(217,140,48,.2); }
+    .btn-soft { background: rgba(109,101,126,.12); color: var(--green); }
+    .btn-soft:hover { background: rgba(217,140,48,.18); }
+
+    /* 漂浮裝飾 */
+    .float-note {
+      position: absolute; color: var(--orange); opacity: .48; pointer-events: none;
+      font: italic 1.35rem var(--serif-en); animation: noteFloat 8s ease-in-out infinite;
+    }
+    .note-one { top: 18%; left: 8%; }
+    .note-two { top: 64%; right: 8%; animation-delay: -3s; font-size: 1rem; color: var(--purple); }
+    .note-three { top: 78%; left: 48%; animation-delay: -5s; font-size: .9rem; }
+    .wave-divider { width: 100%; height: 18px; background: url("assets/divider.png") center / auto 17px repeat-x; opacity: .9; }
+
+    section { padding: 68px 0; }
+    .sec-head { margin-bottom: 36px; }
+    .sec-kicker { display: block; margin-bottom: 4px; color: var(--orange); font: italic 1.05rem var(--serif-en); letter-spacing: .1em; }
+    .sec-title { color: var(--green); font: 600 1.65rem var(--serif-zh); letter-spacing: .16em; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
+    .about-text { padding-left: 20px; border-left: 2px solid rgba(109,101,126,.28); font-size: .98rem; }
+    .clef-widget {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      height: 210px; margin-top: 22px; overflow: hidden;
+    }
+    .clef-widget::before, .clef-widget::after {
+      content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%;
+      border: 1px solid rgba(217,140,48,.2); transform: scale(.7); opacity: 0;
+    }
+    .clef-widget.is-active::before { animation: ringPulse 4s ease-out infinite; }
+    .clef-widget.is-active::after { animation: ringPulse 4s 2s ease-out infinite; }
+    .clef-orb {
+      position: relative; z-index: 1; width: 140px; height: 140px; display: grid; place-items: center;
+      border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+      transition: transform .3s var(--ease);
+    }
+    .clef-orb:hover { transform: scale(1.07); }
+    .clef-orb img { width: 60px; filter: sepia(1) saturate(4) hue-rotate(-12deg) brightness(.95); transform-origin: 50% 82%; }
+    .clef-widget.is-active .clef-orb img { animation: clefSway 3.2s ease-in-out infinite; }
+    .clef-orb.is-pulse img { animation: clefTap .42s ease !important; }
+    .sound-wave { position: absolute; width: 230px; height: 90px; opacity: .38; }
+    .sound-wave path { fill: none; stroke: var(--orange); stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 3 7; animation: dashFlow 12s linear infinite; }
+    .discipline-list { display: flex; flex-direction: column; gap: 18px; }
     .discipline-item {
-      padding: 20px 24px;
-      background: var(--paper-warm);
-      border-left: 3px solid var(--primary-orange);
+      padding: 20px 24px; background: var(--paper-warm); border-left: 3px solid var(--orange);
+      transition: transform .3s var(--ease), box-shadow .3s ease;
     }
-    .discipline-item:nth-child(2) { border-left-color: var(--accent-purple); }
-    .discipline-item h3 {
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: var(--primary-green);
-      margin-bottom: 4px;
-    }
-    .discipline-item p {
-      font-size: 0.88rem;
-      color: var(--accent-purple);
-      line-height: 1.6;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
-    .tag {
-      font-size: 0.74rem;
-      letter-spacing: 0.05em;
-      padding: 3px 10px;
-      background: rgba(47, 57, 32, 0.07);
-      color: var(--primary-green);
-    }
+    .discipline-item:hover { transform: translateX(5px); box-shadow: 0 12px 25px rgba(47,57,32,.06); }
+    .discipline-item:nth-child(2) { border-left-color: var(--purple); }
+    .discipline-item h3 { margin-bottom: 4px; color: var(--green); font: italic 600 1.25rem var(--serif-en); }
+    .discipline-item p { color: var(--purple); font-size: .88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag { padding: 3px 10px; background: rgba(47,57,32,.07); color: var(--green); font-size: .74rem; letter-spacing: .04em; }
 
-    .works-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
+    /* 作品 */
+    .works-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
     .works-header .sec-head { margin-bottom: 0; }
-
-    .filter-bar { display: flex; gap: 8px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
-      padding: 6px 14px;
-      background: transparent;
-      border: none;
-      font: inherit;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      color: var(--accent-purple);
-      cursor: pointer;
-      transition: color 0.2s, background-color 0.2s;
+      padding: 7px 14px; border: 0; background: transparent; color: var(--purple);
+      font-size: .82rem; letter-spacing: .05em; cursor: pointer; transition: .25s ease;
     }
-    .filter-btn:hover { color: var(--primary-orange); }
-    .filter-btn.active {
-      background: var(--primary-green);
-      color: var(--paper);
-    }
-
-    .works-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    @media (max-width: 860px) {
-      .works-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 580px) {
-      .works-grid { grid-template-columns: 1fr; }
-    }
-
+    .filter-btn:hover { color: var(--orange); }
+    .filter-btn.active { background: var(--green); color: var(--paper); }
+    .works-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
     .work-card {
-      background: var(--paper-warm);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+      display: flex; flex-direction: column; min-width: 0; background: var(--paper-warm);
+      transition: opacity .28s ease, transform .35s var(--ease), box-shadow .35s ease;
     }
     .work-card.is-hidden { display: none; }
-    @media (hover: hover) {
-      .work-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 18px 36px -18px rgba(47, 57, 32, 0.22);
-      }
+    .work-card.filter-enter { animation: cardEnter .48s var(--ease) both; }
+    @media (hover:hover) {
+      .work-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px -18px rgba(47,57,32,.24); }
+      .work-card:hover .work-thumb img { transform: scale(1.045); }
+      .work-card:hover .thumb-hint { opacity: 1; transform: translateY(0); }
     }
+    .work-thumb { position: relative; aspect-ratio: 4/3; overflow: hidden; display: grid; place-items: center; background: rgba(109,101,126,.1); }
+    .work-thumb > img, .work-thumb button > img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      transition: transform .65s var(--ease);
+    }
+    .lightbox-trigger, .gallery-trigger { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .thumb-hint {
+      position: absolute; right: 12px; bottom: 12px; padding: 6px 10px;
+      background: rgba(252,247,241,.92); color: var(--green); font: italic .9rem var(--serif-en);
+      opacity: 0; transform: translateY(6px); transition: .3s ease; pointer-events: none;
+    }
+    .work-body { display: flex; flex: 1; flex-direction: column; justify-content: space-between; padding: 20px 22px 22px; }
+    .work-cat { color: var(--orange); font: italic .88rem var(--serif-en); letter-spacing: .05em; }
+    .work-title { margin: 4px 0 8px; color: var(--green); font: 600 1.12rem var(--serif-zh); letter-spacing: .04em; }
+    .work-desc { color: var(--green); opacity: .84; font-size: .85rem; line-height: 1.65; }
+    .work-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+    .work-link { border: 0; background: transparent; color: var(--green); text-decoration: none; font-size: .8rem; font-weight: 500; cursor: pointer; transition: color .2s ease; }
+    .work-link:hover { color: var(--orange); }
 
-    .work-thumb {
-      aspect-ratio: 4 / 3;
-      background: rgba(109, 101, 126, 0.1);
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-    .work-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    /* 聯絡 */
+    .contact-section { padding: 50px 0 64px; }
+    .contact-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+    .contact-lead h2 { margin-top: 4px; font: 600 1.6rem var(--serif-zh); letter-spacing: .12em; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .footer-note { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-top: 48px; color: var(--purple); font-size: .78rem; letter-spacing: .05em; }
+    .footer-note span { font: italic .92rem var(--serif-en); }
 
-    .work-body {
-      padding: 20px 22px 22px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    /* 燈箱與相簿 */
+    .lightbox {
+      margin: auto; padding: 16px; max-width: min(90vw, 920px); max-height: 90dvh;
+      border: 0; background: transparent; overflow: visible;
     }
-    .work-cat {
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-size: 0.88rem;
-      color: var(--primary-orange);
-      letter-spacing: 0.06em;
+    .lightbox::backdrop { background: rgba(35,42,25,.84); backdrop-filter: blur(5px); }
+    .lightbox-figure { margin: 0; text-align: center; }
+    .lightbox-figure img { display: block; max-width: min(76vw,780px); max-height: 70dvh; width: auto; height: auto; margin: auto; background: var(--paper); }
+    .lightbox-figure figcaption { margin-top: 10px; color: var(--paper); font-size: .9rem; letter-spacing: .05em; }
+    .lightbox-close, .gallery-nav {
+      width: 40px; height: 40px; border: 0; background: var(--paper); color: var(--green);
+      cursor: pointer; transition: background .2s ease, color .2s ease;
     }
-    .work-title {
-      font-family: var(--serif-zh);
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--primary-green);
-      margin: 4px 0 8px;
-      letter-spacing: 0.06em;
-    }
-    .work-desc {
-      font-size: 0.85rem;
-      color: var(--primary-green);
-      opacity: 0.84;
-      line-height: 1.6;
-    }
-    .work-foot {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .work-link {
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      color: var(--primary-green);
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .work-link:hover { color: var(--primary-orange); }
-
-    .contact-section {
-      padding-top: 48px;
-      padding-bottom: 64px;
-    }
-    .contact-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .contact-lead h2 {
-      font-family: var(--serif-zh);
-      font-size: 1.6rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      margin-top: 4px;
-    }
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-    .footer-note {
-      margin-top: 48px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: var(--accent-purple);
-      letter-spacing: 0.06em;
-    }
-    .footer-note span {
-      font-family: var(--serif-en);
-      font-style: italic;
-      font-size: 0.92rem;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--primary-orange);
-      outline-offset: 3px;
-    }
+    .lightbox-close { position: fixed; top: 16px; right: 16px; font-size: 1.1rem; }
+    .lightbox-close:hover, .gallery-nav:hover { background: var(--orange); color: white; }
+    .gallery-stage { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .gallery-nav { flex-shrink: 0; font-size: 1.2rem; }
+    .gallery-thumbs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .gallery-thumb-btn { width: 52px; height: 40px; padding: 0; border: 2px solid transparent; background: var(--paper); opacity: .55; cursor: pointer; overflow: hidden; }
+    .gallery-thumb-btn.active { opacity: 1; border-color: var(--orange); }
+    .gallery-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(28px + env(safe-area-inset-bottom));
-      transform: translate(-50%, 20px);
-      background: var(--primary-green);
-      color: var(--paper);
-      padding: 10px 22px;
-      font-size: 0.84rem;
-      letter-spacing: 0.05em;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s, transform 0.25s;
-      z-index: 100;
+      position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 100;
+      padding: 10px 22px; background: var(--green); color: var(--paper); font-size: .84rem;
+      letter-spacing: .04em; opacity: 0; pointer-events: none; transform: translate(-50%,18px);
+      transition: opacity .25s ease, transform .25s ease;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .back-top {
+      position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 46px; height: 46px;
+      display: grid; place-items: center; border: 1px solid rgba(47,57,32,.12);
+      border-radius: 50%; background: rgba(252,247,241,.92); color: var(--green);
+      box-shadow: 0 8px 24px rgba(47,57,32,.1); cursor: pointer;
+      opacity: 0; visibility: hidden; transform: translateY(12px);
+      transition: .3s var(--ease);
+    }
+    .back-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .back-top img { width: 17px; height: 24px; object-fit: contain; }
 
-    .lightbox-trigger {
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: zoom-in;
-    }
-    .lightbox-trigger img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .lightbox {
-      margin: auto;
-      padding: 16px;
-      max-width: min(88vw, 900px);
-      max-height: 88dvh;
-      border: 0;
-      background: transparent;
-      overflow: visible;
-    }
-    .lightbox::backdrop {
-      background: rgba(47, 57, 32, 0.82);
-      backdrop-filter: blur(4px);
-    }
-    .lightbox-figure { margin: 0; text-align: center; }
-    .lightbox-figure img {
-      display: block;
-      max-width: min(74vw, 760px);
-      max-height: 68dvh;
-      width: auto;
-      height: auto;
-      margin: 0 auto;
-      background: #FCF7F1;
-    }
-    .lightbox-figure figcaption {
-      margin-top: 10px;
-      color: #FCF7F1;
-      font-size: 0.9rem;
-      letter-spacing: 0.06em;
-    }
-    .lightbox-close {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      background: #FCF7F1;
-      color: #2F3920;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-    .lightbox-close:hover {
-      background: #D98C30;
-      color: #fff;
-    }
+    /* 進場動畫 */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .75s var(--ease), transform .75s var(--ease); }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
 
-    .gallery-trigger {
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: zoom-in;
-    }
-    .gallery-trigger img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .gallery-stage {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .gallery-nav {
-      width: 38px;
-      height: 38px;
-      border: 0;
-      background: #FCF7F1;
-      color: #2F3920;
-      font-size: 1.1rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background-color 0.2s, color 0.2s;
-    }
-    .gallery-nav:hover {
-      background: #D98C30;
-      color: #fff;
-    }
-    .gallery-thumbs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-    }
-    .gallery-thumb-btn {
-      width: 52px;
-      height: 40px;
-      padding: 0;
-      border: 2px solid transparent;
-      background: #FCF7F1;
-      opacity: 0.55;
-      cursor: pointer;
-      overflow: hidden;
-      transition: opacity 0.2s, border-color 0.2s;
-    }
-    .gallery-thumb-btn.active {
-      opacity: 1;
-      border-color: #D98C30;
-    }
-    .gallery-thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    @keyframes intro { to { opacity: 1; transform: translateY(0); } }
+    @keyframes logoFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(.6deg); } }
+    @keyframes noteFloat { 0%,100% { transform: translate3d(0,0,0) rotate(-8deg); } 50% { transform: translate3d(9px,-15px,0) rotate(8deg); } }
+    @keyframes clefSway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
+    @keyframes clefTap { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(-17deg) scale(1.16); } 100% { transform: rotate(0) scale(1); } }
+    @keyframes ringPulse { 0% { transform: scale(.72); opacity: .55; } 100% { transform: scale(1.42); opacity: 0; } }
+    @keyframes dashFlow { to { stroke-dashoffset: -120; } }
+    @keyframes cardEnter { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+    @media (max-width: 860px) { .works-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 768px) {
+      .hero { padding: 54px 0 62px; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+      .hero-logo-wrap { order: -1; }
+      .hero-logo { max-width: 205px; }
+      .eyebrow { justify-content: center; }
+      .eyebrow::before { display: none; }
+      .hero-title { text-indent: .24em; }
+      .hero-actions { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      section { padding: 56px 0; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 36px,1020px); }
+      .nav-inner { height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 64px; left: 0; right: 0; display: none;
+        flex-direction: column; align-items: stretch; gap: 0; padding: 8px 18px 16px;
+        background: rgba(252,247,241,.98); border-top: 1px solid rgba(47,57,32,.06);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 8px; }
+      .nav-card-btn { text-align: center; margin-top: 5px; }
+      .works-grid { grid-template-columns: 1fr; gap: 20px; }
+      .works-header { align-items: flex-start; }
+      .filter-bar { width: 100%; }
+      .contact-box { align-items: flex-start; }
+      .contact-links { width: 100%; }
+      .contact-links .btn { flex: 1 1 auto; }
+      .float-note { opacity: .28; }
+      .back-top { right: 16px; bottom: 16px; }
+      .gallery-stage { gap: 6px; }
+      .gallery-nav { width: 32px; height: 36px; }
+      .lightbox-figure img { max-width: 68vw; max-height: 65dvh; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-- { transition: none !important; animation: none !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
     }
+
+
+    /* 混合動態層：柔光、流線、微互動與立體懸浮 */
+    :root { --pointer-x: 50vw; --pointer-y: 50vh; }
+    body::after {
+      content:""; position:fixed; inset:0; z-index:30; pointer-events:none;
+      background:radial-gradient(260px circle at var(--pointer-x) var(--pointer-y), rgba(217,140,48,.055), transparent 72%);
+      opacity:0; transition:opacity .35s ease;
+    }
+    body.pointer-active::after { opacity:1; }
+    .hero::before {
+      content:""; position:absolute; z-index:-1; width:min(68vw,680px); aspect-ratio:1;
+      left:50%; top:52%; border:1px solid rgba(109,101,126,.10); border-radius:50%;
+      transform:translate(-50%,-50%) scale(.82); animation:orbitBreath 12s ease-in-out infinite;
+      box-shadow:0 0 0 34px rgba(217,140,48,.018),0 0 0 72px rgba(109,101,126,.018);
+      pointer-events:none;
+    }
+    .hero-logo-wrap::before,.hero-logo-wrap::after {
+      content:""; position:absolute; width:13px; height:13px; border:1px solid var(--orange);
+      border-radius:50%; opacity:.55; pointer-events:none;
+    }
+    .hero-logo-wrap::before { top:10%; right:12%; animation:orbitDot 9s linear infinite; }
+    .hero-logo-wrap::after { bottom:13%; left:12%; width:7px; height:7px; background:var(--purple); border:0; animation:orbitDot 7s linear infinite reverse; }
+    .hero-logo { filter:drop-shadow(0 15px 22px rgba(47,57,32,.08)); transition:filter .5s ease; }
+    .hero-logo-wrap:hover .hero-logo { filter:drop-shadow(0 20px 28px rgba(217,140,48,.19)); }
+    .float-note { transition:opacity .3s ease; }
+    .wave-divider { position:relative; }
+    .wave-divider::after {
+      content:""; position:absolute; left:-20%; top:50%; width:28%; height:1px;
+      background:linear-gradient(90deg,transparent,var(--orange),transparent); opacity:.55;
+      animation:waveTravel 8s linear infinite;
+    }
+    .sec-head { position:relative; }
+    .sec-head::after { content:""; display:block; width:42px; height:1px; margin-top:13px; background:var(--orange); transform-origin:left; transition:transform .7s var(--ease); }
+    .reveal.in-view .sec-head::after,.sec-head.reveal.in-view::after { transform:scaleX(1.8); }
+    .discipline-item { position:relative; overflow:hidden; }
+    .discipline-item::after {
+      content:""; position:absolute; top:-80%; left:-35%; width:24%; height:260%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+      transform:rotate(24deg) translateX(-180%); transition:transform .9s ease; pointer-events:none;
+    }
+    .discipline-item:hover::after { transform:rotate(24deg) translateX(720%); }
+    .work-card { transform-style:preserve-3d; will-change:transform; }
+    .work-thumb { isolation:isolate; }
+    .work-thumb::after {
+      content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+      background:linear-gradient(135deg,rgba(252,247,241,.0),rgba(252,247,241,.13)); opacity:0; transition:opacity .45s ease;
+    }
+    .work-card:hover .work-thumb::after { opacity:1; }
+    .work-body { transition:background .35s ease; }
+    .work-card:hover .work-body { background:#F8F0E6; }
+    .work-title { transition:letter-spacing .35s ease,color .35s ease; }
+    .work-card:hover .work-title { letter-spacing:.09em; color:var(--purple); }
+    .filter-btn { position:relative; overflow:hidden; }
+    .filter-btn::after { content:""; position:absolute; left:50%; bottom:0; width:0; height:1px; background:var(--orange); transition:width .3s ease,left .3s ease; }
+    .filter-btn:hover::after { left:14%; width:72%; }
+    .btn { position:relative; overflow:hidden; isolation:isolate; }
+    .btn::before {
+      content:""; position:absolute; z-index:-1; top:-80%; left:-45%; width:28%; height:260%;
+      background:rgba(255,255,255,.22); transform:rotate(25deg) translateX(-220%); transition:transform .7s ease;
+    }
+    .btn:hover::before { transform:rotate(25deg) translateX(650%); }
+    .contact-box { position:relative; }
+    .contact-box::before { content:"♪"; position:absolute; right:34%; top:-35px; color:rgba(217,140,48,.13); font:italic 5rem var(--serif-en); transform:rotate(-14deg); animation:noteFloat 7s ease-in-out infinite; pointer-events:none; }
+    .back-top { overflow:hidden; }
+    .back-top::after { content:""; position:absolute; inset:5px; border:1px solid rgba(217,140,48,.35); border-radius:50%; transform:scale(.7); opacity:0; transition:.35s ease; }
+    .back-top:hover::after { transform:scale(1); opacity:1; }
+    .toast.show { animation:toastPop .35s var(--ease) both; }
+    .lightbox[open],.gallery-lightbox[open] { animation:dialogIn .28s var(--ease) both; }
+    .lightbox-figure img,.gallery-stage img { animation:imageReveal .42s var(--ease) both; }
+    .motion-spark {
+      position:fixed; z-index:29; width:5px; height:5px; border-radius:50%;
+      background:var(--orange); pointer-events:none; opacity:0; box-shadow:0 0 12px rgba(217,140,48,.45);
+      animation:sparkFade .75s ease-out forwards;
+    }
+    .scroll-cue { display:flex; align-items:center; gap:9px; margin-top:32px; color:var(--purple); font:italic .9rem var(--serif-en); opacity:.7; }
+    .scroll-cue::before { content:""; width:34px; height:1px; background:var(--orange); animation:cueLine 2s ease-in-out infinite; }
+    @keyframes orbitBreath { 0%,100%{transform:translate(-50%,-50%) scale(.82);opacity:.65} 50%{transform:translate(-50%,-50%) scale(1);opacity:1} }
+    @keyframes orbitDot { from{transform:rotate(0) translateX(22px) rotate(0)} to{transform:rotate(360deg) translateX(22px) rotate(-360deg)} }
+    @keyframes waveTravel { from{transform:translateX(0)} to{transform:translateX(480%)} }
+    @keyframes toastPop { from{opacity:0;transform:translate(-50%,12px) scale(.96)} to{opacity:1;transform:translate(-50%,0) scale(1)} }
+    @keyframes dialogIn { from{opacity:0;transform:translateY(10px) scale(.985)} to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes imageReveal { from{opacity:.5;transform:scale(.975)} to{opacity:1;transform:scale(1)} }
+    @keyframes sparkFade { 0%{opacity:.8;transform:translate(0,0) scale(1)} 100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) scale(.1)} }
+    @keyframes cueLine { 0%,100%{transform:scaleX(.55);transform-origin:left} 50%{transform:scaleX(1);transform-origin:left} }
+    @media (max-width:768px) { .contact-box::before{right:5%;top:-28px;font-size:3.8rem} .hero::before{width:92vw} }
+    @media (prefers-reduced-motion:reduce) {
+      body::after,.hero::before,.hero-logo-wrap::before,.hero-logo-wrap::after,.wave-divider::after,.contact-box::before,.motion-spark { display:none!important; }
+      .work-card { transform:none!important; }
+    }
+
   </style>
 </head>
 <body>
-
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a class="brand-mark" href="#">
-        <img src="assets/clef.png" alt="">
-        <span>CADENCE</span>
+      <a class="brand-mark" href="#" aria-label="CADENCE 回到首頁">
+        <img src="assets/clef.png" alt=""><span>CADENCE</span>
       </a>
-      <nav class="nav-links" aria-label="主選單">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="主選單">
         <a class="hide-sm" href="#about">關於我</a>
         <a href="#works">精選作品</a>
         <a href="#contact">聯絡方式</a>
         <a class="nav-card-btn" href="personal_card.html">數位名片</a>
       </nav>
     </div>
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
   </header>
 
   <main>
-    <div class="hero">
+    <div class="hero" id="home">
+      <div class="hero-glow" id="hero-glow"></div>
+      <span class="float-note note-one" aria-hidden="true">♪</span>
+      <span class="float-note note-two" aria-hidden="true">✧</span>
+      <span class="float-note note-three" aria-hidden="true">♫</span>
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <p class="eyebrow">Where Design Finds Its Rhythm</p>
           <h1 class="hero-title">林佳誼</h1>
           <p class="hero-role">Digital Designer &amp; Developer</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#works">瀏覽作品集</a>
+            <a class="btn btn-primary" href="#works">瀏覽作品集 <span aria-hidden="true">↗</span></a>
             <a class="btn btn-soft" href="personal_card.html">開啟數位名片 ↗</a>
           </div>
         </div>
-
         <div class="hero-logo-wrap">
-          <img class="hero-logo" src="assets/logo.png" alt="品牌標誌" width="840" height="579">
+          <img class="hero-logo" src="assets/logo.png" alt="CADENCE 品牌標誌" width="840" height="579">
         </div>
       </div>
     </div>
@@ -742,42 +465,34 @@
 
     <section id="about">
       <div class="container">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <span class="sec-kicker">About &amp; Focus</span>
           <h2 class="sec-title">關於我</h2>
         </div>
-
         <div class="about-grid">
-          <div class="about-text">
-            <p>
-              你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理碩士班
-            </p>
-
+          <div class="about-text reveal">
+            <p>你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理碩士班就讀。</p>
             <div class="clef-widget is-active" id="clef-widget">
-              <button type="button" class="clef-orb" id="clef-orb" aria-label="切換譜號游動動畫" aria-pressed="true">
+              <svg class="sound-wave" viewBox="0 0 230 90" aria-hidden="true">
+                <path d="M5 45 C25 8 40 82 60 45 S95 8 115 45 S150 82 170 45 S205 8 225 45"/>
+                <path d="M5 45 C25 25 40 65 60 45 S95 25 115 45 S150 65 170 45 S205 25 225 45" opacity=".55"/>
+              </svg>
+              <button type="button" class="clef-orb" id="clef-orb" aria-label="切換譜號動畫" aria-pressed="true">
                 <img src="assets/clef.png" alt="">
               </button>
             </div>
+            <p class="clef-hint" style="text-align:center;color:var(--purple);font-size:.75rem;letter-spacing:.08em;">點擊譜號，感受一點音樂節奏</p>
           </div>
-
           <div class="discipline-list">
-            <div class="discipline-item">
+            <div class="discipline-item reveal reveal-delay-1">
               <h3>Visual &amp; Brand Design</h3>
               <p>數位插畫、UI 介面視覺與版面設計。</p>
-              <div class="tags">
-                <span class="tag">Procreate</span>
-                <span class="tag">UI / UX</span>
-              </div>
+              <div class="tags"><span class="tag">Procreate</span><span class="tag">UI / UX</span></div>
             </div>
-
-            <div class="discipline-item">
+            <div class="discipline-item reveal reveal-delay-2">
               <h3>Interactive &amp; Web Development</h3>
-              <p>資訊系統開發與網頁設計</p>
-              <div class="tags">
-                <span class="tag">HTML / CSS / JS</span>
-                <span class="tag">C# / .NET</span>
-                <span class="tag">Unity</span>
-              </div>
+              <p>資訊系統開發與網頁設計。</p>
+              <div class="tags"><span class="tag">HTML / CSS / JS</span><span class="tag">C# / .NET</span><span class="tag">Unity</span></div>
             </div>
           </div>
         </div>
@@ -786,245 +501,113 @@
 
     <section id="works">
       <div class="container">
-        <div class="works-header">
+        <div class="works-header reveal">
           <div class="sec-head">
             <span class="sec-kicker">Selected Works</span>
             <h2 class="sec-title">精選作品</h2>
           </div>
-
-          <div class="filter-bar" role="tablist" aria-label="作品分類篩選">
-            <button class="filter-btn active" type="button" data-filter="all">全部</button>
-            <button class="filter-btn" type="button" data-filter="design">視覺設計</button>
-            <button class="filter-btn" type="button" data-filter="dev">互動與開發</button>
+          <div class="filter-bar" role="group" aria-label="作品分類篩選">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">視覺設計</button>
+            <button class="filter-btn" type="button" data-filter="dev" aria-pressed="false">互動與開發</button>
           </div>
         </div>
 
-        <div class="works-grid">
-          <article class="work-card" data-category="design">
+        <div class="works-grid" id="works-grid">
+          <article class="work-card reveal" data-category="design">
             <div class="work-thumb">
               <img src="assets/Business_Card.png" alt="CADENCE 品牌名片設計">
+              <span class="thumb-hint">View Project ↗</span>
             </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Brand &amp; Visual Design</span>
-                <h3 class="work-title">品牌名片與識別</h3>
-                <p class="work-desc">
-                  個人品牌名片與識別延伸，並串接獨立數位名片頁方便快速存取聯絡資訊
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">VI</span>
-                <a class="work-link" href="personal_card.html">查看數位名片 ↗</a>
-              </div>
-            </div>
+            <div class="work-body"><div>
+              <span class="work-cat">Brand &amp; Visual Design</span>
+              <h3 class="work-title">品牌名片與識別</h3>
+              <p class="work-desc">個人品牌名片與識別延伸，並串接獨立數位名片頁方便快速存取聯絡資訊。</p>
+            </div><div class="work-foot"><span class="tag">VI</span><a class="work-link" href="personal_card.html">查看數位名片 ↗</a></div></div>
           </article>
 
-          <article class="work-card" data-category="design">
+          <article class="work-card reveal reveal-delay-1" data-category="design">
             <div class="work-thumb">
-              <button
-                type="button"
-                class="gallery-trigger"
-                data-gallery='[
-                  {"src":"assets/Envelope.png","caption":"信封設計（Envelope）"},
-                  {"src":"assets/letterhead.png","caption":"A4 信紙設計（Letterhead）"},
-                  {"src":"assets/Memo.png","caption":"便條紙設計（Memo Pad）"},
-                  {"src":"assets/Notebook_1.jpg","caption":"筆記本封面（Notebook Cover）"},
-                  {"src":"assets/Notebook_2.png","caption":"筆記本內頁（Notebook Inner Page）"}
-                ]'
-                aria-label="檢視 CADENCE 事務用品設計全套（共 5 張）"
-              >
-                <img src="assets/Envelope.png" alt="CADENCE 事務用品設計">
+              <button type="button" class="gallery-trigger" data-gallery="stationery" aria-label="檢視 CADENCE 事務用品設計全套">
+                <img src="assets/Envelope.png" alt="CADENCE 事務用品設計"><span class="thumb-hint">View Gallery ↗</span>
               </button>
             </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Stationery &amp; Visual Identity</span>
-                <h3 class="work-title">事務用品設計</h3>
-                <p class="work-desc">
-                  信封、信紙、便條紙與筆記本封面內頁五件套組
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">事務用品設計</span>
-                <button
-                  type="button"
-                  class="work-link gallery-trigger"
-                  data-gallery='[
-                    {"src":"assets/Envelope.png","caption":"信封設計（Envelope）"},
-                    {"src":"assets/letterhead.png","caption":"A4 信紙設計（Letterhead）"},
-                    {"src":"assets/Memo.png","caption":"便條紙設計（Memo Pad）"},
-                    {"src":"assets/Notebook_1.png","caption":"筆記本封面（Notebook Cover）"},
-                    {"src":"assets/Notebook_2.png","caption":"筆記本內頁（Notebook Inner Page）"}
-                  ]'
-                  style="background:none;border:0;padding:0;cursor:zoom-in;"
-                >檢視全套 (5) →</button>
-              </div>
-            </div>
+            <div class="work-body"><div>
+              <span class="work-cat">Stationery &amp; Visual Identity</span>
+              <h3 class="work-title">事務用品設計</h3>
+              <p class="work-desc">信封、信紙、便條紙與筆記本封面內頁五件套組。</p>
+            </div><div class="work-foot"><span class="tag">事務用品設計</span><button type="button" class="work-link gallery-trigger" data-gallery="stationery">檢視全套 (5) →</button></div></div>
           </article>
 
-          <article class="work-card" data-category="design">
+          <article class="work-card reveal reveal-delay-2" data-category="design">
             <div class="work-thumb">
-              <button
-                type="button"
-                class="lightbox-trigger"
-                data-full-src="assets/product.jpeg"
-                data-caption="品牌週邊產品設計（托特包、耳機收納包、鍵盤與貼紙）"
-                aria-label="放大檢視週邊產品設計全圖"
-              >
-                <img
-                  src="assets/product.jpeg"
-                  alt="CADENCE 週邊產品設計"
-                  style="height: 100%; object-fit: cover;"
-                >
+              <button type="button" class="lightbox-trigger" data-full-src="assets/product.jpeg" data-caption="品牌週邊產品設計（托特包、耳機收納包與貼紙）" aria-label="放大檢視週邊產品設計">
+                <img src="assets/product.jpeg" alt="CADENCE 週邊產品設計"><span class="thumb-hint">View Image ↗</span>
               </button>
             </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Merchandise &amp; Visual Design</span>
-                <h3 class="work-title">週邊產品設計</h3>
-                <p class="work-desc">
-                  品牌生活週邊：帆布托特包、耳機收納包與貼紙套組設計
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">Merchandise / Brand</span>
-                <button
-                  type="button"
-                  class="work-link lightbox-trigger"
-                  data-full-src="assets/product.jpeg"
-                  data-caption="CADENCE 品牌週邊產品設計（托特包、耳機收納包、鍵盤與貼紙）"
-                  style="background:none;border:0;padding:0;cursor:zoom-in;"
-                >放大全圖 →</button>
-              </div>
-            </div>
+            <div class="work-body"><div>
+              <span class="work-cat">Merchandise &amp; Visual Design</span>
+              <h3 class="work-title">週邊產品設計</h3>
+              <p class="work-desc">品牌生活週邊：帆布托特包、耳機收納包與貼紙套組設計。</p>
+            </div><div class="work-foot"><span class="tag">Merchandise / Brand</span><button type="button" class="work-link lightbox-trigger" data-full-src="assets/product.jpeg" data-caption="CADENCE 品牌週邊產品設計">放大全圖 →</button></div></div>
           </article>
 
-          <article class="work-card" data-category="design">
+          <article class="work-card reveal" data-category="design">
             <div class="work-thumb">
-              <button
-                type="button"
-                class="lightbox-trigger"
-                data-full-src="assets/zentangle.jpg"
-                data-caption="纏繞畫"
-                aria-label="放大檢視纏繞畫"
-              >
-                <img src="assets/zentangle.jpg" alt="纏繞畫縮圖">
+              <button type="button" class="lightbox-trigger" data-full-src="assets/zentangle.jpg" data-caption="纏繞畫" aria-label="放大檢視纏繞畫">
+                <img src="assets/zentangle.jpg" alt="纏繞畫縮圖"><span class="thumb-hint">View Image ↗</span>
               </button>
             </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Visual &amp; Illustration</span>
-                <h3 class="work-title">纏繞畫</h3>
-                <p class="work-desc">
-                  以重複線條與層次節奏堆疊的創作，點擊縮圖或按鈕放大檢視細節
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">Procreate / Web</span>
-                <button
-                  type="button"
-                  class="work-link lightbox-trigger"
-                  data-full-src="assets/zentangle.jpg"
-                  data-caption="纏繞畫"
-                  style="background:none;border:0;padding:0;cursor:zoom-in;"
-                >放大全圖 →</button>
-              </div>
-            </div>
+            <div class="work-body"><div>
+              <span class="work-cat">Visual &amp; Illustration</span>
+              <h3 class="work-title">纏繞畫</h3>
+              <p class="work-desc">以重複線條與層次節奏堆疊的創作，點擊縮圖或按鈕放大檢視細節。</p>
+            </div><div class="work-foot"><span class="tag">Procreate / Web</span><button type="button" class="work-link lightbox-trigger" data-full-src="assets/zentangle.jpg" data-caption="纏繞畫">放大全圖 →</button></div></div>
           </article>
 
-         <article class="work-card" data-category="design">
-            <div class="work-thumb">
-              <img src="assets/wd.png" alt="文字設計">
-            </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Presentation &amp; UX Deck</span>
-                <h3 class="work-title">文字設計</h3>
-                <p class="work-desc">
-                  文字設計展示方式簡報
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">PDF</span>
-                <a class="work-link" href="assets/word_design.pdf" target="_blank" rel="noopener">開啟簡報 ↗</a>
-              </div>
-            </div>
+          <article class="work-card reveal reveal-delay-1" data-category="design">
+            <div class="work-thumb"><img src="assets/wd.png" alt="文字設計"></div>
+            <div class="work-body"><div>
+              <span class="work-cat">Presentation &amp; UX Deck</span>
+              <h3 class="work-title">文字設計</h3>
+              <p class="work-desc">文字設計展示方式簡報。</p>
+            </div><div class="work-foot"><span class="tag">PDF</span><a class="work-link" href="assets/word_design.pdf" target="_blank" rel="noopener">開啟簡報 ↗</a></div></div>
           </article>
 
-          <article class="work-card" data-category="design">
-            <div class="work-thumb">
-              <img src="assets/collect.png" alt="個人蒐藏">
-            </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Presentation &amp; UX Deck</span>
-                <h3 class="work-title">個人蒐藏</h3>
-                <p class="work-desc">
-                  個人蒐藏展示簡報
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">PDF</span>
-                <a class="work-link" href="assets/collective.pdf" target="_blank" rel="noopener">開啟簡報 ↗</a>
-              </div>
-            </div>
+          <article class="work-card reveal reveal-delay-2" data-category="design">
+            <div class="work-thumb"><img src="assets/collect.png" alt="個人蒐藏"></div>
+            <div class="work-body"><div>
+              <span class="work-cat">Presentation &amp; UX Deck</span>
+              <h3 class="work-title">個人蒐藏</h3>
+              <p class="work-desc">個人蒐藏展示簡報。</p>
+            </div><div class="work-foot"><span class="tag">PDF</span><a class="work-link" href="assets/collective.pdf" target="_blank" rel="noopener">開啟簡報 ↗</a></div></div>
           </article>
 
-          <article class="work-card" data-category="dev">
-            <div class="work-thumb">
-              <img src="assets/p_focus.PNG" alt="專注計時工具">
-            </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Interactive Web Tool</span>
-                <h3 class="work-title">專注計時工具</h3>
-                <p class="work-desc">
-                  結合介面設計與行程管理的專注計時網頁
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">UX 研究 / 系統架構</span>
-                <a class="work-link" href="works/focus_time_mb.html" target="_blank" rel="noopener">前往 →</a>
-              </div>
-            </div>
+          <article class="work-card reveal" data-category="dev">
+            <div class="work-thumb"><img src="assets/p_focus.PNG" alt="專注計時工具"></div>
+            <div class="work-body"><div>
+              <span class="work-cat">Interactive Web Tool</span>
+              <h3 class="work-title">專注計時工具</h3>
+              <p class="work-desc">結合介面設計與行程管理的專注計時網頁。</p>
+            </div><div class="work-foot"><span class="tag">UX 研究 / 系統架構</span><a class="work-link" href="works/focus_time_mb.html" target="_blank" rel="noopener">前往 →</a></div></div>
           </article>
 
-          <article class="work-card" data-category="dev">
-            <div class="work-thumb">
-              <img src="assets/p_robot.PNG" alt="機器人動畫">
-            </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Web Animation</span>
-                <h3 class="work-title">機器人動畫</h3>
-                <p class="work-desc">
-                  運用前端動態技術實作的機器人角色動畫
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">Web</span>
-                <a class="work-link" href="works/robot_anime.html" target="_blank" rel="noopener">前往 →</a>
-              </div>
-            </div>
+          <article class="work-card reveal reveal-delay-1" data-category="dev">
+            <div class="work-thumb"><img src="assets/p_robot.PNG" alt="機器人動畫"></div>
+            <div class="work-body"><div>
+              <span class="work-cat">Web Animation</span>
+              <h3 class="work-title">機器人動畫</h3>
+              <p class="work-desc">運用前端動態技術實作的機器人角色動畫。</p>
+            </div><div class="work-foot"><span class="tag">Web</span><a class="work-link" href="works/robot_anime.html" target="_blank" rel="noopener">前往 →</a></div></div>
           </article>
 
-          <article class="work-card" data-category="dev">
-            <div class="work-thumb">
-              <img src="assets/p_firework.PNG" alt="煙火互動">
-            </div>
-            <div class="work-body">
-              <div>
-                <span class="work-cat">Canvas Visual Effect</span>
-                <h3 class="work-title">煙火互動</h3>
-                <p class="work-desc">
-                  透過 Canvas 繪製粒子軌跡與綻放效果，點擊畫面即可觸發即時煙火動畫
-                </p>
-              </div>
-              <div class="work-foot">
-                <span class="tag">Web</span>
-                <a class="work-link" href="works/firework.html" target="_blank" rel="noopener">前往 →</a>
-              </div>
-            </div>
+          <article class="work-card reveal reveal-delay-2" data-category="dev">
+            <div class="work-thumb"><img src="assets/p_firework.PNG" alt="煙火互動"></div>
+            <div class="work-body"><div>
+              <span class="work-cat">Canvas Visual Effect</span>
+              <h3 class="work-title">煙火互動</h3>
+              <p class="work-desc">透過 Canvas 繪製粒子軌跡與綻放效果，點擊畫面即可觸發即時煙火動畫。</p>
+            </div><div class="work-foot"><span class="tag">Web</span><a class="work-link" href="works/firework.html" target="_blank" rel="noopener">前往 →</a></div></div>
           </article>
         </div>
       </div>
@@ -1034,25 +617,17 @@
 
     <footer id="contact" class="contact-section">
       <div class="container">
-        <div class="contact-box">
+        <div class="contact-box reveal">
           <div class="contact-lead">
             <span class="sec-kicker">Get in Touch</span>
             <h2>歡迎交流與合作洽談</h2>
           </div>
-
           <div class="contact-links">
-            <button id="copy-email" class="btn btn-primary" type="button" data-copy="1129.joyce.lin@gmail.com">
-              複製 Email
-            </button>
-            <a class="btn btn-soft" href="https://instagram.com/joy__drawing" target="_blank" rel="noopener">
-              Instagram ↗
-            </a>
-            <a class="btn btn-soft" href="personal_card.html">
-              儲存名片聯絡人
-            </a>
+            <button id="copy-email" class="btn btn-primary" type="button" data-copy="1129.joyce.lin@gmail.com">複製 Email</button>
+            <a class="btn btn-soft" href="https://instagram.com/joy__drawing" target="_blank" rel="noopener">Instagram ↗</a>
+            <a class="btn btn-soft" href="personal_card.html">儲存名片聯絡人</a>
           </div>
         </div>
-
         <div class="footer-note">
           <span>Where Design Finds Its Rhythm</span>
           <p>© 2026 林佳誼 Joyce Lin. All rights reserved.</p>
@@ -1061,117 +636,21 @@
     </footer>
   </main>
 
+  <button class="back-top" id="back-top" type="button" aria-label="回到頁面頂端">
+    <img src="assets/clef.png" alt="">
+  </button>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script>
-    const toast = document.getElementById('toast');
-    let timer;
-    const showToast = msg => {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => toast.classList.remove('show'), 2200);
-    };
-
-    const clefWidget = document.getElementById('clef-widget');
-    const clefOrb = document.getElementById('clef-orb');
-
-    clefOrb.addEventListener('click', () => {
-      clefOrb.classList.remove('is-pulse');
-      void clefOrb.offsetWidth;
-      clefOrb.classList.add('is-pulse');
-      setTimeout(() => clefOrb.classList.remove('is-pulse'), 360);
-
-      const active = clefWidget.classList.toggle('is-active');
-      clefOrb.setAttribute('aria-pressed', String(active));
-    });
-
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const workCards = document.querySelectorAll('.work-card');
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const target = btn.dataset.filter;
-        workCards.forEach(card => {
-          const match = target === 'all' || card.dataset.category === target;
-          card.classList.toggle('is-hidden', !match);
-        });
-      });
-    });
-    
-    document.getElementById('copy-email').addEventListener('click', async function () {
-      const email = this.dataset.copy;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(email);
-        } else {
-          const ta = Object.assign(document.createElement('textarea'), { value: email });
-          ta.style.cssText = 'position:fixed;opacity:0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          ta.remove();
-        }
-        showToast(`已複製電子郵件：${email}`);
-      } catch {
-        showToast('無法複製，請手動選取 1129.joyce.lin@gmail.com');
-      }
-    });
-  </script>
-
   <dialog id="img-lightbox" class="lightbox" aria-label="全圖檢視">
-    <button type="button" class="lightbox-close" aria-label="返回">✕</button>
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" src="" alt="">
-      <figcaption id="lightbox-caption"></figcaption>
-    </figure>
+    <button type="button" class="lightbox-close" aria-label="關閉圖片">✕</button>
+    <figure class="lightbox-figure"><img id="lightbox-img" src="" alt=""><figcaption id="lightbox-caption"></figcaption></figure>
   </dialog>
 
-  <script>
-    (() => {
-      const dialog = document.getElementById('img-lightbox');
-      const fullImg = document.getElementById('lightbox-img');
-      const caption = document.getElementById('lightbox-caption');
-      const closeBtn = dialog.querySelector('.lightbox-close');
-      let lastTrigger = null;
-
-      document.querySelectorAll('.lightbox-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const thumb = btn.querySelector('img');
-          lastTrigger = btn;
-          fullImg.src = btn.dataset.fullSrc || (thumb ? thumb.src : '');
-          fullImg.alt = thumb ? thumb.alt : '';
-          caption.textContent = btn.dataset.caption || '';
-          dialog.showModal();
-        });
-      });
-
-      function closeLightbox() {
-        dialog.close();
-        fullImg.src = '';
-        if (lastTrigger) lastTrigger.focus();
-      }
-
-      closeBtn.addEventListener('click', closeLightbox);
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) closeLightbox();
-      });
-      dialog.addEventListener('cancel', (e) => {
-        e.preventDefault();
-        closeLightbox();
-      });
-    })();
-  </script>
-
   <dialog id="gallery-lightbox" class="lightbox" aria-label="事務用品設計檢視">
-    <button type="button" class="lightbox-close" aria-label="返回">✕</button>
+    <button type="button" class="lightbox-close" aria-label="關閉相簿">✕</button>
     <div class="gallery-stage">
       <button type="button" class="gallery-nav" id="gallery-prev" aria-label="上一張">‹</button>
-      <figure class="lightbox-figure">
-        <img id="gallery-img" src="" alt="">
-        <figcaption id="gallery-caption"></figcaption>
-      </figure>
+      <figure class="lightbox-figure"><img id="gallery-img" src="" alt=""><figcaption id="gallery-caption"></figcaption></figure>
       <button type="button" class="gallery-nav" id="gallery-next" aria-label="下一張">›</button>
     </div>
     <div class="gallery-thumbs" id="gallery-thumbs"></div>
@@ -1179,66 +658,276 @@
 
   <script>
     (() => {
-      const dialog = document.getElementById('gallery-lightbox');
-      const imgEl = document.getElementById('gallery-img');
-      const capEl = document.getElementById('gallery-caption');
-      const thumbsEl = document.getElementById('gallery-thumbs');
-      const prevBtn = document.getElementById('gallery-prev');
-      const nextBtn = document.getElementById('gallery-next');
-      const closeBtn = dialog.querySelector('.lightbox-close');
-      let items = [];
-      let idx = 0;
-      let lastTrigger = null;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+      }
 
-      function render(index) {
-        idx = (index + items.length) % items.length;
-        const current = items[idx];
-        imgEl.src = current.src;
-        imgEl.alt = current.caption;
-        capEl.textContent = `${current.caption}（${idx + 1} / ${items.length}）`;
-        thumbsEl.querySelectorAll('.gallery-thumb-btn').forEach((b, i) => {
-          b.classList.toggle('active', i === idx);
+      // 導覽列、閱讀進度與回到頂部
+      const navbar = document.getElementById('navbar');
+      const progress = document.getElementById('progress-bar');
+      const backTop = document.getElementById('back-top');
+      let scrollTicking = false;
+      function updateScrollUI() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+        progress.style.width = `${percent}%`;
+        navbar.classList.toggle('scrolled', window.scrollY > 8);
+        backTop.classList.toggle('visible', window.scrollY > 480);
+        scrollTicking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(updateScrollUI);
+          scrollTicking = true;
+        }
+      }, { passive: true });
+      updateScrollUI();
+      backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+
+      // 手機版導覽選單
+      const menuToggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+      menuToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
+        menuToggle.textContent = open ? '✕' : '☰';
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.textContent = '☰';
+      }));
+
+      // 滑鼠光暈：只在支援精準游標的裝置啟用
+      const hero = document.querySelector('.hero');
+      const glow = document.getElementById('hero-glow');
+      if (!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+        hero.addEventListener('pointermove', event => {
+          const rect = hero.getBoundingClientRect();
+          glow.style.left = `${event.clientX - rect.left}px`;
+          glow.style.top = `${event.clientY - rect.top}px`;
         });
       }
 
-      document.querySelectorAll('.gallery-trigger').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          lastTrigger = btn;
-          items = JSON.parse(btn.dataset.gallery || '[]');
-          if (!items.length) return;
-          thumbsEl.innerHTML = items.map((item) => `
-            <button type="button" class="gallery-thumb-btn" aria-label="切換至 ${item.caption}">
-              <img src="${item.src}" alt="">
-            </button>
-          `).join('');
-          thumbsEl.querySelectorAll('.gallery-thumb-btn').forEach((tb, i) => {
-            tb.addEventListener('click', () => render(i));
+      // 滾動進場
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !reduceMotion) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
           });
-          render(0);
-          dialog.showModal();
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        revealItems.forEach(item => observer.observe(item));
+      } else {
+        revealItems.forEach(item => item.classList.add('in-view'));
+      }
+
+      // 譜號點擊互動
+      const clefWidget = document.getElementById('clef-widget');
+      const clefOrb = document.getElementById('clef-orb');
+      clefOrb.addEventListener('click', () => {
+        clefOrb.classList.remove('is-pulse');
+        void clefOrb.offsetWidth;
+        clefOrb.classList.add('is-pulse');
+        const active = clefWidget.classList.toggle('is-active');
+        clefOrb.setAttribute('aria-pressed', String(active));
+      });
+
+      // 作品分類：保留原卡片，加入淡入轉場
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const workCards = document.querySelectorAll('.work-card');
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const target = button.dataset.filter;
+          filterButtons.forEach(btn => {
+            const selected = btn === button;
+            btn.classList.toggle('active', selected);
+            btn.setAttribute('aria-pressed', String(selected));
+          });
+          workCards.forEach((card, index) => {
+            const match = target === 'all' || card.dataset.category === target;
+            if (!match) {
+              card.classList.add('is-hidden');
+              card.classList.remove('filter-enter');
+            } else {
+              card.classList.remove('is-hidden');
+              card.classList.remove('filter-enter');
+              if (!reduceMotion) {
+                card.style.animationDelay = `${Math.min(index % 3, 2) * 55}ms`;
+                requestAnimationFrame(() => card.classList.add('filter-enter'));
+              }
+            }
+          });
         });
       });
 
+      // Email 複製
+      document.getElementById('copy-email').addEventListener('click', async function () {
+        const email = this.dataset.copy;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const field = document.createElement('textarea');
+            field.value = email;
+            field.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+            document.body.appendChild(field);
+            field.select();
+            const copied = document.execCommand('copy');
+            field.remove();
+            if (!copied) throw new Error('Copy failed');
+          }
+          showToast(`已複製電子郵件：${email}`);
+        } catch {
+          showToast('無法複製，請手動選取 1129.joyce.lin@gmail.com');
+        }
+      });
+
+      // 單張圖片燈箱
+      const imageDialog = document.getElementById('img-lightbox');
+      const fullImg = document.getElementById('lightbox-img');
+      const imageCaption = document.getElementById('lightbox-caption');
+      let lastImageTrigger = null;
+      document.querySelectorAll('.lightbox-trigger').forEach(button => {
+        button.addEventListener('click', () => {
+          const thumb = button.querySelector('img');
+          lastImageTrigger = button;
+          fullImg.src = button.dataset.fullSrc || (thumb ? thumb.src : '');
+          fullImg.alt = thumb ? thumb.alt : '';
+          imageCaption.textContent = button.dataset.caption || '';
+          imageDialog.showModal();
+        });
+      });
+      function closeImageDialog() {
+        imageDialog.close();
+        fullImg.src = '';
+        if (lastImageTrigger) lastImageTrigger.focus();
+      }
+      imageDialog.querySelector('.lightbox-close').addEventListener('click', closeImageDialog);
+      imageDialog.addEventListener('click', event => { if (event.target === imageDialog) closeImageDialog(); });
+      imageDialog.addEventListener('cancel', event => { event.preventDefault(); closeImageDialog(); });
+
+      // 事務用品相簿
+      const galleryItems = [
+        { src: 'assets/Envelope.png', caption: '信封設計（Envelope）' },
+        { src: 'assets/letterhead.png', caption: 'A4 信紙設計（Letterhead）' },
+        { src: 'assets/Memo.png', caption: '便條紙設計（Memo Pad）' },
+        { src: 'assets/Notebook_1.jpg', caption: '筆記本封面（Notebook Cover）' },
+        { src: 'assets/Notebook_2.png', caption: '筆記本內頁（Notebook Inner Page）' }
+      ];
+      const galleryDialog = document.getElementById('gallery-lightbox');
+      const galleryImg = document.getElementById('gallery-img');
+      const galleryCaption = document.getElementById('gallery-caption');
+      const thumbs = document.getElementById('gallery-thumbs');
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+      let galleryIndex = 0;
+      let lastGalleryTrigger = null;
+
+      function renderGallery(index) {
+        galleryIndex = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[galleryIndex];
+        galleryImg.src = item.src;
+        galleryImg.alt = item.caption;
+        galleryCaption.textContent = `${item.caption}（${galleryIndex + 1} / ${galleryItems.length}）`;
+        thumbs.querySelectorAll('.gallery-thumb-btn').forEach((button, i) => {
+          button.classList.toggle('active', i === galleryIndex);
+          button.setAttribute('aria-current', i === galleryIndex ? 'true' : 'false');
+        });
+      }
+      function openGallery(trigger) {
+        lastGalleryTrigger = trigger;
+        thumbs.replaceChildren();
+        galleryItems.forEach((item, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'gallery-thumb-btn';
+          button.setAttribute('aria-label', `切換至${item.caption}`);
+          const image = document.createElement('img');
+          image.src = item.src;
+          image.alt = '';
+          button.appendChild(image);
+          button.addEventListener('click', () => renderGallery(index));
+          thumbs.appendChild(button);
+        });
+        renderGallery(0);
+        galleryDialog.showModal();
+      }
+      document.querySelectorAll('.gallery-trigger').forEach(button => button.addEventListener('click', () => openGallery(button)));
       function closeGallery() {
-        dialog.close();
-        imgEl.src = '';
-        if (lastTrigger) lastTrigger.focus();
+        galleryDialog.close();
+        galleryImg.src = '';
+        if (lastGalleryTrigger) lastGalleryTrigger.focus();
+      }
+      prev.addEventListener('click', () => renderGallery(galleryIndex - 1));
+      next.addEventListener('click', () => renderGallery(galleryIndex + 1));
+      galleryDialog.querySelector('.lightbox-close').addEventListener('click', closeGallery);
+      galleryDialog.addEventListener('click', event => { if (event.target === galleryDialog) closeGallery(); });
+      galleryDialog.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') renderGallery(galleryIndex - 1);
+        if (event.key === 'ArrowRight') renderGallery(galleryIndex + 1);
+      });
+      galleryDialog.addEventListener('cancel', event => { event.preventDefault(); closeGallery(); });
+
+
+      // 豐富但克制的互動：游標柔光、卡片微傾斜與點擊星屑
+      const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+      if (finePointer && !reduceMotion) {
+        let pointerFrame = 0;
+        window.addEventListener('pointermove', event => {
+          if (pointerFrame) return;
+          pointerFrame = requestAnimationFrame(() => {
+            document.documentElement.style.setProperty('--pointer-x', `${event.clientX}px`);
+            document.documentElement.style.setProperty('--pointer-y', `${event.clientY}px`);
+            document.body.classList.add('pointer-active');
+            pointerFrame = 0;
+          });
+        }, { passive:true });
+        document.addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
+
+        document.querySelectorAll('.work-card').forEach(card => {
+          card.addEventListener('pointermove', event => {
+            if (card.classList.contains('is-hidden')) return;
+            const rect = card.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - .5;
+            const y = (event.clientY - rect.top) / rect.height - .5;
+            card.style.transform = `perspective(850px) rotateY(${x * 3.2}deg) rotateX(${-y * 3.2}deg) translateY(-5px)`;
+          });
+          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        });
       }
 
-      prevBtn.addEventListener('click', () => render(idx - 1));
-      nextBtn.addEventListener('click', () => render(idx + 1));
-      closeBtn.addEventListener('click', closeGallery);
-      dialog.addEventListener('click', (e) => {
-        if (e.target === dialog) closeGallery();
-      });
-      dialog.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') render(idx - 1);
-        if (e.key === 'ArrowRight') render(idx + 1);
-      });
-      dialog.addEventListener('cancel', (e) => {
-        e.preventDefault();
-        closeGallery();
-      });
+      // 點擊時產生短暫星屑，避開輸入控制與減少動態偏好
+      if (!reduceMotion && finePointer) {
+        document.addEventListener('click', event => {
+          if (event.target.closest('button, a, input, textarea, select')) {
+            const spark = document.createElement('i');
+            spark.className = 'motion-spark';
+            spark.style.left = `${event.clientX - 2}px`;
+            spark.style.top = `${event.clientY - 2}px`;
+            spark.style.setProperty('--spark-x', `${(Math.random() - .5) * 42}px`);
+            spark.style.setProperty('--spark-y', `${-18 - Math.random() * 30}px`);
+            document.body.appendChild(spark);
+            spark.addEventListener('animationend', () => spark.remove(), { once:true });
+          }
+        });
+      }
+
+      // 讓作品篩選後的卡片回到自然狀態，避免殘留傾斜角度
+      filterButtons.forEach(button => button.addEventListener('click', () => {
+        workCards.forEach(card => { card.style.transform = ''; });
+      }));
+
     })();
   </script>
 </body>
