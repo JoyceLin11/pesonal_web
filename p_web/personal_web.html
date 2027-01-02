@@ -111,7 +111,11 @@
     .hero-role { margin-top: 7px; color: var(--orange); font: italic 600 clamp(1.3rem,2.6vw,1.65rem) var(--serif-en); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .hero-logo-wrap { display: flex; justify-content: center; position: relative; }
-    .hero-logo { display: block; width: 100%; max-width: 280px; height: auto; animation: logoFloat 7s ease-in-out infinite; }
+    .hero-logo {
+      display: block; width: 100%; max-width: 280px; height: auto;
+      animation: logoFloat 7s ease-in-out infinite; cursor: pointer;
+    }
+    .hero-logo.is-bouncing { animation: logoBounce .55s var(--ease); }
     .hero-copy > * { opacity: 0; transform: translateY(18px); animation: intro .8s var(--ease) forwards; }
     .hero-copy .hero-title { animation-delay: .12s; }
     .hero-copy .hero-role { animation-delay: .25s; }
@@ -134,6 +138,7 @@
     .float-note {
       position: absolute; color: var(--orange); opacity: .48; pointer-events: none;
       font: italic 1.35rem var(--serif-en); animation: noteFloat 8s ease-in-out infinite;
+      will-change: transform;
     }
     .note-one { top: 18%; left: 8%; }
     .note-two { top: 64%; right: 8%; animation-delay: -3s; font-size: 1rem; color: var(--purple); }
@@ -146,6 +151,17 @@
     .sec-title { color: var(--green); font: 600 1.65rem var(--serif-zh); letter-spacing: .16em; }
     .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
     .about-text { padding-left: 20px; border-left: 2px solid rgba(109,101,126,.28); font-size: .98rem; }
+    .about-intro { display: flex; align-items: center; gap: 18px; }
+    .about-avatar {
+      flex-shrink: 0; width: 72px; height: 72px; border-radius: 50%;
+      overflow: hidden; border: 2px solid rgba(217,140,48,.35);
+      background: var(--paper-warm);
+      box-shadow: 0 8px 20px rgba(47,57,32,.08);
+      transition: transform .35s var(--ease), border-color .3s ease;
+    }
+    .about-avatar:hover { transform: scale(1.06) rotate(-2deg); border-color: var(--orange); }
+    .about-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
     .clef-widget {
       position: relative; display: flex; align-items: center; justify-content: center;
       height: 210px; margin-top: 22px; overflow: hidden;
@@ -170,7 +186,7 @@
     .clef-float-note {
       position: absolute; left: 50%; top: 50%; z-index: 2;
       color: var(--orange); font: italic 1.15rem var(--serif-en);
-      pointer-events: none; animation: clefNoteRise 1.15s var(--ease) forwards;
+      pointer-events: none; animation: clefNoteRise 1.6s var(--ease) forwards;
     }
     .discipline-list { display: flex; flex-direction: column; gap: 18px; }
     .discipline-item {
@@ -286,12 +302,13 @@
 
     @keyframes intro { to { opacity: 1; transform: translateY(0); } }
     @keyframes logoFloat { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(.6deg); } }
+    @keyframes logoBounce { 0% { transform: scale(1); } 35% { transform: scale(1.08) rotate(-2deg); } 70% { transform: scale(.97) rotate(1deg); } 100% { transform: scale(1); } }
     @keyframes noteFloat { 0%,100% { transform: translate3d(0,0,0) rotate(-8deg); } 50% { transform: translate3d(9px,-15px,0) rotate(8deg); } }
     @keyframes clefSway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(8deg); } }
     @keyframes clefTap { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(-17deg) scale(1.16); } 100% { transform: rotate(0) scale(1); } }
     @keyframes clefNoteRise {
       0% { opacity: 0; transform: translate(-50%, -50%) scale(.75); }
-      20% { opacity: .9; }
+      20% { opacity: .88; }
       100% { opacity: 0; transform: translate(calc(-50% + var(--nx)), calc(-50% + var(--ny))) rotate(var(--nr)) scale(1.1); }
     }
     @keyframes ringPulse { 0% { transform: scale(.72); opacity: .55; } 100% { transform: scale(1.42); opacity: 0; } }
@@ -324,6 +341,8 @@
       .nav-links.open { display: flex; }
       .nav-links a { padding: 11px 8px; }
       .nav-card-btn { text-align: center; margin-top: 5px; }
+      .about-intro { align-items: flex-start; gap: 14px; }
+      .about-avatar { width: 62px; height: 62px; }
       .works-grid { grid-template-columns: 1fr; gap: 20px; }
       .works-header { align-items: flex-start; }
       .filter-bar { width: 100%; }
@@ -456,9 +475,9 @@
   <main>
     <div class="hero" id="home">
       <div class="hero-glow" id="hero-glow"></div>
-      <span class="float-note note-one" aria-hidden="true">♪</span>
-      <span class="float-note note-two" aria-hidden="true">✧</span>
-      <span class="float-note note-three" aria-hidden="true">♫</span>
+      <span class="float-note note-one" data-speed="0.16" aria-hidden="true">♪</span>
+      <span class="float-note note-two" data-speed="0.24" aria-hidden="true">✧</span>
+      <span class="float-note note-three" data-speed="0.12" aria-hidden="true">♫</span>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Where Design Finds Its Rhythm</p>
@@ -469,8 +488,8 @@
             <a class="btn btn-soft" href="personal_card.html">開啟數位名片 ↗</a>
           </div>
         </div>
-        <div class="hero-logo-wrap">
-          <img class="hero-logo" src="assets/logo.png" alt="CADENCE 品牌標誌" width="840" height="579">
+        <div class="hero-logo-wrap" id="hero-logo-wrap">
+          <img class="hero-logo" id="hero-logo" src="assets/logo.png" alt="CADENCE 品牌標誌" width="840" height="579">
         </div>
       </div>
     </div>
@@ -485,7 +504,12 @@
         </div>
         <div class="about-grid">
           <div class="about-text reveal">
-            <p>你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理碩士班就讀。</p>
+            <div class="about-intro">
+              <div class="about-avatar">
+                <img src="assets/avatar.jpg" alt="林佳誼大頭貼">
+              </div>
+              <p>你好，我是林佳誼（Joyce），畢業於國立彰化師範大學資訊管理學系，目前於資管系數位內容與科技管理碩士班就讀。</p>
+            </div>
             <div class="clef-widget is-active" id="clef-widget">
               <svg class="sound-wave" viewBox="0 0 230 90" aria-hidden="true">
                 <path d="M5 45 C25 8 40 82 60 45 S95 8 115 45 S150 82 170 45 S205 8 225 45"/>
@@ -495,7 +519,6 @@
                 <img src="assets/clef.png" alt="">
               </button>
             </div>
-            <p class="clef-hint" style="text-align:center;color:var(--purple);font-size:.75rem;letter-spacing:.08em;">點擊譜號，感受一點音樂節奏</p>
           </div>
           <div class="discipline-list">
             <div class="discipline-item reveal reveal-delay-1">
@@ -523,6 +546,7 @@
           <div class="filter-bar" role="group" aria-label="作品分類篩選">
             <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">全部</button>
             <button class="filter-btn" type="button" data-filter="design" aria-pressed="false">視覺設計</button>
+            <button class="filter-btn" type="button" data-filter="coursework" aria-pressed="false">課堂作業</button>
             <button class="filter-btn" type="button" data-filter="dev" aria-pressed="false">互動與開發</button>
           </div>
         </div>
@@ -579,19 +603,19 @@
             </div><div class="work-foot"><span class="tag">Procreate / Web</span><button type="button" class="work-link lightbox-trigger" data-full-src="assets/zentangle.jpg" data-caption="纏繞畫">放大全圖 →</button></div></div>
           </article>
 
-          <article class="work-card reveal reveal-delay-1" data-category="design">
+          <article class="work-card reveal reveal-delay-1" data-category="coursework">
             <div class="work-thumb"><img src="assets/wd.png" alt="文字設計"></div>
             <div class="work-body"><div>
-              <span class="work-cat">Presentation &amp; UX Deck</span>
+              <span class="work-cat">Coursework &amp; Presentation</span>
               <h3 class="work-title">文字設計</h3>
               <p class="work-desc">文字設計展示方式簡報。</p>
             </div><div class="work-foot"><span class="tag">PDF</span><a class="work-link" href="assets/word_design.pdf" target="_blank" rel="noopener">開啟簡報 ↗</a></div></div>
           </article>
 
-          <article class="work-card reveal reveal-delay-2" data-category="design">
+          <article class="work-card reveal reveal-delay-2" data-category="coursework">
             <div class="work-thumb"><img src="assets/collect.png" alt="個人蒐藏"></div>
             <div class="work-body"><div>
-              <span class="work-cat">Presentation &amp; UX Deck</span>
+              <span class="work-cat">Coursework &amp; Presentation</span>
               <h3 class="work-title">個人蒐藏</h3>
               <p class="work-desc">個人蒐藏展示簡報。</p>
             </div><div class="work-foot"><span class="tag">PDF</span><a class="work-link" href="assets/collective.pdf" target="_blank" rel="noopener">開啟簡報 ↗</a></div></div>
@@ -644,7 +668,7 @@
         </div>
         <div class="footer-note">
           <span>Where Design Finds Its Rhythm</span>
-          <p>© 2026 林佳誼 Joyce Lin. All rights reserved.</p>
+          <p>© 2027 林佳誼 Joyce Lin. All rights reserved.</p>
         </div>
       </div>
     </footer>
@@ -673,6 +697,7 @@
   <script>
     (() => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
       const toast = document.getElementById('toast');
       let toastTimer;
       function showToast(message) {
@@ -682,10 +707,11 @@
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
       }
 
-      // 導覽列、閱讀進度、區塊高亮（Scroll Spy）與回到頂部
+      // 導覽列、閱讀進度、區塊高亮（Scroll Spy）、音符視差與回到頂部
       const navbar = document.getElementById('navbar');
       const progress = document.getElementById('progress-bar');
       const backTop = document.getElementById('back-top');
+      const floatNotes = document.querySelectorAll('.float-note');
       const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
       const trackedSections = sectionLinks
         .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
@@ -693,14 +719,23 @@
 
       let scrollTicking = false;
       function updateScrollUI() {
+        const y = window.scrollY;
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+        const percent = maxScroll > 0 ? (y / maxScroll) * 100 : 0;
         progress.style.width = `${percent}%`;
-        navbar.classList.toggle('scrolled', window.scrollY > 8);
-        backTop.classList.toggle('visible', window.scrollY > 480);
+        navbar.classList.toggle('scrolled', y > 8);
+        backTop.classList.toggle('visible', y > 480);
 
-        const scrollPos = window.scrollY + 140;
-        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        // 首頁音符視差漂浮
+        if (!reduceMotion && y < 700) {
+          floatNotes.forEach(note => {
+            const speed = Number(note.dataset.speed || 0.15);
+            note.style.marginTop = `${y * speed}px`;
+          });
+        }
+
+        const scrollPos = y + 140;
+        const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 40;
         let currentId = '';
         if (nearBottom) {
           currentId = 'contact';
@@ -742,7 +777,7 @@
       // 滑鼠光暈：只在支援精準游標的裝置啟用
       const hero = document.querySelector('.hero');
       const glow = document.getElementById('hero-glow');
-      if (!reduceMotion && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      if (!reduceMotion && finePointer) {
         hero.addEventListener('pointermove', event => {
           const rect = hero.getBoundingClientRect();
           glow.style.left = `${event.clientX - rect.left}px`;
@@ -766,11 +801,9 @@
         revealItems.forEach(item => item.classList.add('in-view'));
       }
 
-      // 譜號點擊互動：切換動畫＋輕柔音符＋飄散音符
-      const clefWidget = document.getElementById('clef-widget');
-      const clefOrb = document.getElementById('clef-orb');
+      // 柔和樂音（Web Audio API）與飄散音符工具
       let audioCtx = null;
-      const chimeScale = [261.63, 329.63, 392.00, 493.88, 587.33]; // Cmaj9 溫暖和弦音階
+      const chimeScale = [261.63, 329.63, 392.00, 493.88, 587.33]; // Cmaj9 溫暖音階
       let chimeStep = 0;
 
       function playSoftChime() {
@@ -789,7 +822,7 @@
         osc.frequency.setValueAtTime(freq, now);
 
         gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.065, now + 0.03);
+        gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
 
         osc.connect(gain);
@@ -798,17 +831,42 @@
         osc.stop(now + 1.2);
       }
 
-      function spawnClefNote() {
+      function spawnNoteIn(container, spreadX = 110, riseY = 65) {
         if (reduceMotion) return;
         const symbols = ['♪', '♫', '♩', '✧'];
         const note = document.createElement('span');
         note.className = 'clef-float-note';
         note.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        note.style.setProperty('--nx', `${(Math.random() - 0.5) * 90}px`);
-        note.style.setProperty('--ny', `${-45 - Math.random() * 35}px`);
+        note.style.setProperty('--nx', `${(Math.random() - 0.5) * spreadX}px`);
+        note.style.setProperty('--ny', `${-riseY - Math.random() * 35}px`);
         note.style.setProperty('--nr', `${(Math.random() - 0.5) * 32}deg`);
-        clefWidget.appendChild(note);
+        container.appendChild(note);
         note.addEventListener('animationend', () => note.remove(), { once: true });
+      }
+
+      // 首頁 Logo 點擊彩蛋
+      const heroLogo = document.getElementById('hero-logo');
+      const heroLogoWrap = document.getElementById('hero-logo-wrap');
+      heroLogo.addEventListener('click', () => {
+        heroLogo.classList.remove('is-bouncing');
+        void heroLogo.offsetWidth;
+        heroLogo.classList.add('is-bouncing');
+        playSoftChime();
+        for (let i = 0; i < 3; i++) {
+          setTimeout(() => spawnNoteIn(heroLogoWrap, 160, 80), i * 110);
+        }
+      });
+
+      // 譜號互動＋自動飄出音符
+      const clefWidget = document.getElementById('clef-widget');
+      const clefOrb = document.getElementById('clef-orb');
+
+      if (!reduceMotion) {
+        setInterval(() => {
+          if (!document.hidden && clefWidget.classList.contains('is-active')) {
+            spawnNoteIn(clefWidget, 120, 55);
+          }
+        }, 1600);
       }
 
       clefOrb.addEventListener('click', () => {
@@ -818,7 +876,7 @@
         const active = clefWidget.classList.toggle('is-active');
         clefOrb.setAttribute('aria-pressed', String(active));
         playSoftChime();
-        spawnClefNote();
+        spawnNoteIn(clefWidget, 100, 60);
       });
 
       // 作品分類：自動計算件數＋淡入轉場
@@ -967,8 +1025,7 @@
       });
       galleryDialog.addEventListener('cancel', event => { event.preventDefault(); closeGallery(); });
 
-      // 豐富但克制的互動：游標柔光、卡片微傾斜與點擊星屑
-      const finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+      // 豐富但克制的互動：游標柔光、卡片微傾斜、微磁吸按鈕與點擊星屑
       if (finePointer && !reduceMotion) {
         let pointerFrame = 0;
         window.addEventListener('pointermove', event => {
@@ -982,6 +1039,7 @@
         }, { passive:true });
         document.addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
 
+        // 卡片 3D 微傾斜
         document.querySelectorAll('.work-card').forEach(card => {
           card.addEventListener('pointermove', event => {
             if (card.classList.contains('is-hidden')) return;
@@ -992,10 +1050,19 @@
           });
           card.addEventListener('pointerleave', () => { card.style.transform = ''; });
         });
-      }
 
-      // 點擊時產生短暫星屑，避開輸入控制與減少動態偏好
-      if (!reduceMotion && finePointer) {
+        // 微磁吸按鈕
+        document.querySelectorAll('.btn, .back-top').forEach(el => {
+          el.addEventListener('pointermove', event => {
+            const rect = el.getBoundingClientRect();
+            const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.16;
+            const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.16;
+            el.style.transform = `translate(${dx}px, ${dy - 2}px)`;
+          });
+          el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+        });
+
+        // 點擊星屑
         document.addEventListener('click', event => {
           if (event.target.closest('button, a, input, textarea, select')) {
             const spark = document.createElement('i');
@@ -1015,17 +1082,6 @@
       document.addEventListener('visibilitychange', () => {
         document.title = document.hidden ? '♪ CADENCE｜等你回來感受節奏' : originalTitle;
       });
-
-      // 開發者工具（Console）品牌彩蛋
-      console.log(
-        '%c ♪ CADENCE %c Where Design Finds Its Rhythm ',
-        'background:#2F3920; color:#FCF7F1; padding:6px 10px; font-weight:600; letter-spacing:2px;',
-        'background:#D98C30; color:#FCF7F1; padding:6px 10px; font-style:italic;'
-      );
-      console.log(
-        '%c嗨！謝謝你打開開發者工具 👀 歡迎透過 1129.joyce.lin@gmail.com 找林佳誼（Joyce）交流！',
-        'color:#6D657E; font-size:12px; padding:4px 0;'
-      );
     })();
   </script>
 </body>
